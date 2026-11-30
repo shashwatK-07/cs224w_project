@@ -1,0 +1,507 @@
+game_id,check,detail
+0022100005,possessions,home counted 124 vs box est 119.9
+0022100016,possessions,away counted 104 vs box est 100.2
+0022100021,possessions,home counted 98 vs box est 94.8
+0022100028,final_score,home stints sum 100 vs box 102
+0022100030,possessions,home counted 102 vs box est 98.4
+0022100032,possessions,away counted 101 vs box est 104.7
+0022100037,possessions,away counted 100 vs box est 96.8
+0022100041,possessions,away counted 115 vs box est 111.0
+0022100042,possessions,home counted 107 vs box est 102.5
+0022100046,possessions,home counted 99 vs box est 93.8
+0022100051,possessions,away counted 99 vs box est 95.9
+0022100052,possessions,away counted 105 vs box est 101.4
+0022100053,possessions,away counted 118 vs box est 114.7
+0022100054,possessions,away counted 102 vs box est 98.6
+0022100056,possessions,away counted 100 vs box est 96.8
+0022100070,possessions,away counted 109 vs box est 105.2
+0022100078,possessions,home counted 121 vs box est 117.8
+0022100087,possessions,away counted 97 vs box est 93.0
+0022100088,possessions,home counted 103 vs box est 99.9
+0022100097,possessions,home counted 95 vs box est 91.8
+0022100098,possessions,home counted 102 vs box est 98.8
+0022100110,possessions,away counted 95 vs box est 91.0
+0022100115,possessions,away counted 101 vs box est 97.3
+0022100124,possessions,away counted 100 vs box est 96.2
+0022100127,possessions,home counted 91 vs box est 88.0
+0022100133,possessions,away counted 98 vs box est 94.6
+0022100145,possessions,home counted 103 vs box est 99.8
+0022100148,possessions,home counted 101 vs box est 97.8
+0022100152,possessions,away counted 104 vs box est 99.4
+0022100165,possessions,away counted 98 vs box est 101.2
+0022100167,possessions,away counted 92 vs box est 88.8
+0022100169,possessions,home counted 101 vs box est 95.6
+0022100173,possessions,home counted 99 vs box est 95.5
+0022100175,possessions,home counted 103 vs box est 99.9
+0022100189,possessions,home counted 97 vs box est 93.6
+0022100194,parser,lineup size home=4 away=5 at t=0
+0022100194,parser,lineup size home=4 away=5 at t=3290
+0022100194,parser,lineup size home=4 away=5 at t=4380
+0022100194,parser,lineup size home=4 away=5 at t=4380
+0022100194,parser,lineup size home=4 away=5 at t=4380
+0022100194,parser,lineup size home=4 away=5 at t=4380
+0022100194,parser,lineup size home=4 away=5 at t=4900
+0022100194,parser,lineup size home=4 away=4 at t=7114
+0022100194,parser,lineup size home=4 away=4 at t=7165
+0022100194,parser,lineup size home=4 away=4 at t=7165
+0022100194,parser,lineup size home=5 away=4 at t=7200
+0022100194,parser,lineup size home=4 away=4 at t=9230
+0022100194,parser,lineup size home=4 away=5 at t=9590
+0022100194,parser,lineup size home=4 away=5 at t=9730
+0022100194,parser,lineup size home=4 away=5 at t=10340
+0022100194,parser,lineup size home=4 away=5 at t=10450
+0022100194,parser,lineup size home=4 away=5 at t=10450
+0022100194,parser,lineup size home=4 away=5 at t=11020
+0022100194,parser,lineup size home=4 away=4 at t=12640
+0022100194,parser,lineup size home=4 away=4 at t=12640
+0022100194,parser,lineup size home=4 away=4 at t=12640
+0022100194,parser,lineup size home=4 away=4 at t=12640
+0022100194,parser,lineup size home=4 away=4 at t=14252
+0022100194,parser,lineup size home=4 away=4 at t=14400
+0022100194,parser,lineup size home=4 away=4 at t=14400
+0022100194,parser,lineup size home=4 away=4 at t=17240
+0022100194,parser,lineup size home=5 away=4 at t=18140
+0022100194,parser,lineup size home=5 away=4 at t=18140
+0022100194,parser,lineup size home=5 away=4 at t=18140
+0022100194,parser,lineup size home=5 away=4 at t=18660
+0022100194,parser,lineup size home=5 away=4 at t=19980
+0022100194,parser,lineup size home=4 away=5 at t=21206
+0022100194,parser,lineup size home=4 away=4 at t=21600
+0022100194,parser,lineup size home=4 away=4 at t=22440
+0022100194,parser,lineup size home=4 away=5 at t=23270
+0022100194,parser,lineup size home=4 away=4 at t=24870
+0022100194,parser,lineup size home=4 away=4 at t=24870
+0022100194,parser,lineup size home=4 away=4 at t=24870
+0022100194,parser,lineup size home=4 away=4 at t=24870
+0022100194,parser,lineup size home=4 away=4 at t=24920
+0022100194,parser,lineup size home=4 away=4 at t=24920
+0022100194,parser,lineup size home=4 away=5 at t=25780
+0022100194,parser,lineup size home=4 away=5 at t=25780
+0022100194,parser,lineup size home=4 away=5 at t=26920
+0022100194,parser,lineup size home=4 away=5 at t=26920
+0022100194,parser,lineup size home=4 away=5 at t=28259
+0022100194,parser,lineup size home=4 away=5 at t=28353
+0022100194,parser,lineup size home=4 away=5 at t=28543
+0022100194,parser,lineup size home=4 away=4 at t=28673
+0022100194,parser,lineup size home=4 away=4 at t=28673
+0022100194,five_players,"home stints [0, 1, 2, 3, 6, 7, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34] sizes [4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4]"
+0022100194,five_players,"away stints [6, 7, 8, 9, 15, 16, 17, 18, 19, 20, 21, 24, 25, 27, 28, 34] sizes [4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4]"
+0022100196,possessions,home counted 99 vs box est 95.8
+0022100199,possessions,away counted 97 vs box est 93.8
+0022100201,possessions,away counted 94 vs box est 91.0
+0022100206,possessions,home counted 103 vs box est 99.9
+0022100209,possessions,home counted 105 vs box est 101.6
+0022100212,possessions,home counted 108 vs box est 104.7
+0022100217,possessions,home counted 96 vs box est 91.5
+0022100220,possessions,home counted 96 vs box est 92.9
+0022100221,possessions,home counted 102 vs box est 98.0
+0022100225,possessions,home counted 94 vs box est 89.6
+0022100231,possessions,home counted 93 vs box est 89.2
+0022100232,possessions,home counted 100 vs box est 96.7
+0022100241,possessions,away counted 93 vs box est 88.8
+0022100242,possessions,home counted 99 vs box est 94.2
+0022100244,possessions,home counted 104 vs box est 100.3
+0022100247,possessions,away counted 98 vs box est 94.5
+0022100248,possessions,home counted 91 vs box est 87.9
+0022100254,possessions,home counted 104 vs box est 98.9
+0022100255,possessions,away counted 95 vs box est 91.2
+0022100262,possessions,away counted 93 vs box est 89.9
+0022100268,possessions,away counted 110 vs box est 106.8
+0022100274,possessions,away counted 104 vs box est 100.8
+0022100282,possessions,home counted 98 vs box est 94.7
+0022100283,possessions,home counted 99 vs box est 95.2
+0022100298,possessions,home counted 98 vs box est 93.7
+0022100298,final_score,away stints sum 118 vs box 120
+0022100302,possessions,away counted 98 vs box est 94.6
+0022100304,possessions,away counted 104 vs box est 100.4
+0022100322,possessions,home counted 93 vs box est 89.6
+0022100326,possessions,away counted 98 vs box est 94.7
+0022100329,parser,lineup size home=3 away=5 at t=0
+0022100329,parser,lineup size home=3 away=5 at t=2630
+0022100329,parser,lineup size home=3 away=4 at t=2770
+0022100329,parser,lineup size home=3 away=4 at t=3280
+0022100329,parser,lineup size home=3 away=4 at t=4270
+0022100329,parser,lineup size home=3 away=4 at t=4270
+0022100329,parser,lineup size home=4 away=4 at t=4460
+0022100329,parser,lineup size home=4 away=4 at t=4460
+0022100329,parser,lineup size home=3 away=5 at t=5380
+0022100329,parser,lineup size home=3 away=5 at t=5380
+0022100329,parser,lineup size home=3 away=5 at t=5380
+0022100329,parser,lineup size home=3 away=5 at t=5760
+0022100329,parser,lineup size home=3 away=5 at t=6290
+0022100329,parser,lineup size home=3 away=5 at t=7200
+0022100329,parser,lineup size home=2 away=4 at t=8360
+0022100329,parser,lineup size home=3 away=4 at t=9550
+0022100329,parser,lineup size home=3 away=4 at t=10180
+0022100329,parser,lineup size home=3 away=4 at t=10180
+0022100329,parser,lineup size home=3 away=4 at t=10840
+0022100329,parser,lineup size home=3 away=4 at t=11690
+0022100329,parser,lineup size home=3 away=4 at t=11690
+0022100329,parser,lineup size home=3 away=4 at t=11690
+0022100329,parser,lineup size home=3 away=5 at t=12520
+0022100329,parser,lineup size home=3 away=5 at t=12520
+0022100329,parser,lineup size home=3 away=5 at t=14400
+0022100329,parser,lineup size home=3 away=4 at t=16820
+0022100329,parser,lineup size home=3 away=4 at t=17570
+0022100329,parser,lineup size home=4 away=3 at t=18570
+0022100329,parser,lineup size home=4 away=3 at t=19640
+0022100329,parser,lineup size home=4 away=4 at t=20090
+0022100329,parser,lineup size home=4 away=4 at t=20090
+0022100329,parser,lineup size home=4 away=4 at t=20090
+0022100329,parser,lineup size home=3 away=5 at t=21086
+0022100329,parser,lineup size home=3 away=5 at t=21086
+0022100329,parser,lineup size home=2 away=5 at t=21577
+0022100329,parser,lineup size home=2 away=5 at t=21577
+0022100329,parser,lineup size home=2 away=5 at t=21600
+0022100329,parser,lineup size home=2 away=5 at t=21600
+0022100329,parser,lineup size home=2 away=5 at t=22550
+0022100329,parser,lineup size home=2 away=5 at t=22550
+0022100329,parser,lineup size home=3 away=4 at t=23380
+0022100329,parser,lineup size home=3 away=4 at t=23380
+0022100329,parser,lineup size home=3 away=4 at t=23380
+0022100329,parser,lineup size home=3 away=4 at t=23960
+0022100329,parser,lineup size home=3 away=4 at t=23960
+0022100329,parser,lineup size home=2 away=4 at t=24710
+0022100329,parser,lineup size home=3 away=4 at t=25760
+0022100329,parser,lineup size home=3 away=4 at t=25960
+0022100329,parser,lineup size home=3 away=5 at t=26910
+0022100329,parser,lineup size home=2 away=5 at t=28372
+0022100329,parser,lineup size home=2 away=4 at t=28764
+0022100329,parser,lineup size home=2 away=5 at t=28793
+0022100329,five_players,"home stints [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34] sizes [3, 3, 3, 3, 3, 4, 3, 3, 3, 3, 2, 3, 3, 3, 3, 3, 3, 3, 3, 4, 4, 4, 3, 2, 2, 2, 3, 3, 2, 3, 3, 3, 2, 2, 2]"
+0022100329,five_players,"away stints [2, 3, 4, 5, 10, 11, 12, 13, 14, 17, 18, 19, 20, 21, 26, 27, 28, 29, 30, 33] sizes [4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 3, 3, 4, 4, 4, 4, 4, 4, 4]"
+0022100334,parser,lineup size home=5 away=4 at t=0
+0022100334,parser,lineup size home=5 away=4 at t=3070
+0022100334,parser,lineup size home=5 away=4 at t=6260
+0022100334,parser,lineup size home=5 away=4 at t=6260
+0022100334,parser,lineup size home=5 away=4 at t=7200
+0022100334,parser,lineup size home=5 away=4 at t=7200
+0022100334,parser,lineup size home=5 away=4 at t=9610
+0022100334,parser,lineup size home=5 away=4 at t=10800
+0022100334,parser,lineup size home=5 away=4 at t=10800
+0022100334,parser,lineup size home=5 away=3 at t=11720
+0022100334,parser,lineup size home=5 away=4 at t=12160
+0022100334,parser,lineup size home=5 away=4 at t=12840
+0022100334,parser,lineup size home=5 away=4 at t=14400
+0022100334,parser,lineup size home=5 away=4 at t=16450
+0022100334,parser,lineup size home=5 away=4 at t=17350
+0022100334,parser,lineup size home=5 away=3 at t=19940
+0022100334,parser,lineup size home=5 away=3 at t=19940
+0022100334,parser,lineup size home=5 away=3 at t=19940
+0022100334,parser,lineup size home=5 away=3 at t=19940
+0022100334,parser,lineup size home=5 away=4 at t=21600
+0022100334,parser,lineup size home=5 away=4 at t=22070
+0022100334,parser,lineup size home=5 away=4 at t=22770
+0022100334,parser,lineup size home=4 away=4 at t=24540
+0022100334,parser,lineup size home=4 away=4 at t=24840
+0022100334,parser,lineup size home=3 away=4 at t=25660
+0022100334,parser,lineup size home=3 away=4 at t=25660
+0022100334,parser,lineup size home=3 away=3 at t=26560
+0022100334,parser,lineup size home=3 away=3 at t=26560
+0022100334,parser,lineup size home=3 away=3 at t=27510
+0022100334,parser,lineup size home=3 away=3 at t=27510
+0022100334,parser,lineup size home=3 away=3 at t=27510
+0022100334,parser,lineup size home=3 away=3 at t=27510
+0022100334,five_players,"home stints [22, 23, 24, 25, 26] sizes [4, 4, 3, 3, 3]"
+0022100334,five_players,"away stints [0, 1, 5, 6, 7, 9, 10, 11, 12, 13, 14, 15, 18, 19, 20, 21, 22, 23, 24, 25, 26] sizes [4, 4, 4, 4, 4, 4, 3, 4, 4, 4, 4, 4, 3, 4, 4, 4, 4, 4, 4, 3, 3]"
+0022100351,possessions,away counted 93 vs box est 88.8
+0022100368,possessions,home counted 102 vs box est 98.4
+0022100370,possessions,home counted 101 vs box est 97.3
+0022100371,possessions,away counted 98 vs box est 94.8
+0022100375,possessions,away counted 107 vs box est 103.9
+0022100376,possessions,home counted 101 vs box est 97.6
+0022100394,possessions,home counted 94 vs box est 91.0
+0022100397,possessions,home counted 97 vs box est 100.8
+0022100403,possessions,home counted 99 vs box est 95.5
+0022100421,possessions,away counted 97 vs box est 92.8
+0022100434,possessions,away counted 107 vs box est 103.9
+0022100435,possessions,home counted 98 vs box est 93.8
+0022100443,possessions,away counted 96 vs box est 92.2
+0022100449,parser,lineup size home=1 away=5 at t=0
+0022100449,parser,lineup size home=1 away=5 at t=1670
+0022100449,parser,lineup size home=1 away=4 at t=3340
+0022100449,parser,lineup size home=1 away=3 at t=3530
+0022100449,parser,lineup size home=2 away=1 at t=4640
+0022100449,parser,lineup size home=2 away=1 at t=4640
+0022100449,parser,lineup size home=2 away=1 at t=4640
+0022100449,parser,lineup size home=2 away=1 at t=4640
+0022100449,parser,lineup size home=3 away=1 at t=5570
+0022100449,parser,lineup size home=3 away=2 at t=6430
+0022100449,parser,lineup size home=3 away=3 at t=7154
+0022100449,parser,lineup size home=3 away=3 at t=7154
+0022100449,parser,lineup size home=3 away=2 at t=7200
+0022100449,parser,lineup size home=3 away=2 at t=7900
+0022100449,parser,lineup size home=3 away=2 at t=9140
+0022100449,parser,lineup size home=3 away=3 at t=9930
+0022100449,parser,lineup size home=3 away=3 at t=9930
+0022100449,parser,lineup size home=3 away=3 at t=9930
+0022100449,parser,lineup size home=3 away=3 at t=9930
+0022100449,parser,lineup size home=3 away=3 at t=9930
+0022100449,parser,lineup size home=2 away=3 at t=10840
+0022100449,parser,lineup size home=3 away=4 at t=11120
+0022100449,parser,lineup size home=3 away=4 at t=13090
+0022100449,parser,lineup size home=3 away=2 at t=13750
+0022100449,parser,lineup size home=3 away=2 at t=13750
+0022100449,parser,lineup size home=3 away=3 at t=14107
+0022100449,parser,lineup size home=3 away=3 at t=14107
+0022100449,parser,lineup size home=1 away=5 at t=14400
+0022100449,parser,lineup size home=1 away=4 at t=16550
+0022100449,parser,lineup size home=1 away=3 at t=17080
+0022100449,parser,lineup size home=1 away=2 at t=18420
+0022100449,parser,lineup size home=2 away=2 at t=19220
+0022100449,parser,lineup size home=3 away=2 at t=19350
+0022100449,parser,lineup size home=3 away=2 at t=19950
+0022100449,parser,lineup size home=3 away=2 at t=20070
+0022100449,parser,lineup size home=3 away=2 at t=20490
+0022100449,parser,lineup size home=3 away=3 at t=21600
+0022100449,parser,lineup size home=3 away=3 at t=21600
+0022100449,parser,lineup size home=3 away=3 at t=21600
+0022100449,parser,lineup size home=3 away=3 at t=21600
+0022100449,parser,lineup size home=1 away=2 at t=24210
+0022100449,parser,lineup size home=1 away=2 at t=24210
+0022100449,parser,lineup size home=1 away=2 at t=24210
+0022100449,parser,lineup size home=1 away=2 at t=24210
+0022100449,parser,lineup size home=1 away=3 at t=24710
+0022100449,parser,lineup size home=1 away=3 at t=24710
+0022100449,parser,lineup size home=1 away=3 at t=25740
+0022100449,parser,lineup size home=1 away=2 at t=27610
+0022100449,parser,lineup size home=2 away=3 at t=27890
+0022100449,parser,lineup size home=2 away=3 at t=27890
+0022100449,parser,lineup size home=2 away=2 at t=28180
+0022100449,five_players,"home stints [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27] sizes [1, 1, 1, 2, 3, 3, 3, 3, 3, 2, 3, 3, 3, 3, 1, 1, 1, 1, 2, 3, 3, 3, 1, 1, 1, 1, 2, 2]"
+0022100449,five_players,"away stints [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27] sizes [4, 3, 1, 1, 2, 3, 2, 3, 3, 4, 4, 2, 3, 4, 3, 2, 2, 2, 2, 3, 2, 3, 3, 2, 3, 2]"
+0022100455,possessions,home counted 94 vs box est 90.6
+0022100456,possessions,away counted 107 vs box est 103.3
+0022100457,possessions,home counted 101 vs box est 97.0
+0022100467,possessions,away counted 92 vs box est 88.4
+0022100484,possessions,home counted 102 vs box est 98.7
+0022100488,possessions,home counted 94 vs box est 89.3
+0022100493,possessions,away counted 91 vs box est 87.5
+0022100499,possessions,home counted 99 vs box est 95.7
+0022100510,possessions,home counted 95 vs box est 91.7
+0022100511,possessions,away counted 102 vs box est 98.8
+0022100514,possessions,home counted 94 vs box est 90.6
+0022100518,possessions,away counted 89 vs box est 85.5
+0022100519,possessions,away counted 105 vs box est 99.4
+0022100526,possessions,home counted 103 vs box est 99.9
+0022100531,parser,lineup size home=2 away=3 at t=0
+0022100531,parser,lineup size home=1 away=2 at t=3030
+0022100531,parser,lineup size home=1 away=0 at t=3690
+0022100531,parser,lineup size home=1 away=0 at t=3690
+0022100531,parser,lineup size home=1 away=1 at t=4260
+0022100531,parser,lineup size home=0 away=1 at t=5020
+0022100531,parser,lineup size home=1 away=1 at t=5930
+0022100531,parser,lineup size home=1 away=1 at t=6080
+0022100531,parser,lineup size home=1 away=1 at t=7116
+0022100531,parser,lineup size home=1 away=2 at t=7125
+0022100531,parser,lineup size home=1 away=2 at t=7125
+0022100531,parser,lineup size home=1 away=2 at t=7125
+0022100531,parser,lineup size home=1 away=2 at t=7200
+0022100531,parser,lineup size home=1 away=2 at t=8080
+0022100531,parser,lineup size home=1 away=2 at t=9740
+0022100531,parser,lineup size home=1 away=2 at t=9740
+0022100531,parser,lineup size home=1 away=2 at t=9740
+0022100531,parser,lineup size home=1 away=2 at t=9740
+0022100531,parser,lineup size home=1 away=2 at t=9740
+0022100531,parser,lineup size home=1 away=2 at t=9740
+0022100531,parser,lineup size home=2 away=2 at t=11120
+0022100531,parser,lineup size home=2 away=1 at t=12260
+0022100531,parser,lineup size home=2 away=1 at t=12530
+0022100531,parser,lineup size home=2 away=3 at t=13160
+0022100531,parser,lineup size home=2 away=3 at t=13160
+0022100531,parser,lineup size home=2 away=3 at t=14400
+0022100531,parser,lineup size home=1 away=3 at t=17420
+0022100531,parser,lineup size home=1 away=3 at t=17420
+0022100531,parser,lineup size home=1 away=3 at t=17420
+0022100531,parser,lineup size home=1 away=3 at t=18220
+0022100531,parser,lineup size home=0 away=3 at t=19240
+0022100531,parser,lineup size home=0 away=2 at t=19720
+0022100531,parser,lineup size home=0 away=2 at t=20380
+0022100531,parser,lineup size home=0 away=2 at t=20890
+0022100531,parser,lineup size home=0 away=2 at t=21600
+0022100531,parser,lineup size home=0 away=2 at t=21600
+0022100531,parser,lineup size home=0 away=2 at t=22500
+0022100531,parser,lineup size home=0 away=2 at t=22500
+0022100531,parser,lineup size home=1 away=2 at t=23400
+0022100531,parser,lineup size home=2 away=2 at t=24420
+0022100531,parser,lineup size home=2 away=2 at t=24420
+0022100531,parser,lineup size home=2 away=1 at t=26190
+0022100531,parser,lineup size home=2 away=1 at t=26190
+0022100531,parser,lineup size home=2 away=1 at t=26190
+0022100531,parser,lineup size home=2 away=1 at t=26190
+0022100531,parser,lineup size home=2 away=1 at t=26680
+0022100531,parser,lineup size home=0 away=0 at t=27650
+0022100531,parser,lineup size home=0 away=0 at t=27650
+0022100531,parser,lineup size home=0 away=0 at t=27650
+0022100531,parser,lineup size home=0 away=0 at t=27650
+0022100531,parser,lineup size home=0 away=0 at t=27650
+0022100531,parser,lineup size home=0 away=0 at t=27650
+0022100531,parser,lineup size home=0 away=0 at t=27650
+0022100531,parser,lineup size home=0 away=0 at t=27650
+0022100531,five_players,"home stints [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23] sizes [2, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 1]"
+0022100531,five_players,"away stints [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23] sizes [3, 2, 1, 1, 1, 1, 1, 2, 2, 2, 1, 3, 3, 3, 3, 3, 2, 2, 2, 2, 2, 2, 1, 1]"
+0022100534,possessions,home counted 97 vs box est 93.5
+0022100539,possessions,home counted 108 vs box est 104.9
+0022100558,possessions,away counted 94 vs box est 90.8
+0022100569,possessions,home counted 108 vs box est 104.4
+0022100576,possessions,away counted 91 vs box est 87.8
+0022100580,possessions,away counted 101 vs box est 97.9
+0022100594,possessions,home counted 100 vs box est 96.1
+0022100711,possessions,home counted 102 vs box est 97.9
+0022100616,possessions,away counted 95 vs box est 91.8
+0022100641,possessions,away counted 97 vs box est 93.8
+0022100646,possessions,home counted 96 vs box est 92.7
+0022100647,possessions,away counted 92 vs box est 88.6
+0022100648,possessions,home counted 96 vs box est 91.9
+0022100650,possessions,home counted 94 vs box est 90.7
+0022100652,possessions,home counted 102 vs box est 105.8
+0022100652,possessions,away counted 103 vs box est 99.8
+0022100654,possessions,away counted 98 vs box est 94.9
+0022100659,possessions,home counted 103 vs box est 98.8
+0022100663,possessions,home counted 100 vs box est 96.3
+0022100663,possessions,away counted 100 vs box est 96.6
+0022100666,possessions,away counted 100 vs box est 96.7
+0022100667,possessions,home counted 98 vs box est 94.9
+0022100671,possessions,away counted 98 vs box est 94.6
+0022100672,possessions,away counted 96 vs box est 92.0
+0022100694,possessions,home counted 96 vs box est 99.7
+0022100704,possessions,home counted 96 vs box est 92.7
+0022100712,possessions,away counted 102 vs box est 98.0
+0022100721,possessions,home counted 102 vs box est 98.8
+0022100724,possessions,away counted 100 vs box est 96.9
+0022100733,possessions,home counted 100 vs box est 95.5
+0022100729,possessions,home counted 103 vs box est 99.5
+0022100738,possessions,home counted 103 vs box est 99.9
+0022100747,possessions,away counted 95 vs box est 90.8
+0022100748,possessions,home counted 119 vs box est 115.8
+0022100748,possessions,away counted 117 vs box est 112.9
+0022100750,possessions,home counted 99 vs box est 94.9
+0022100757,possessions,away counted 102 vs box est 98.2
+0022100758,possessions,home counted 99 vs box est 95.3
+0022100771,possessions,away counted 101 vs box est 97.9
+0022100775,possessions,away counted 101 vs box est 97.9
+0022100778,possessions,away counted 102 vs box est 97.0
+0022100779,possessions,home counted 92 vs box est 88.7
+0022100430,possessions,away counted 110 vs box est 104.6
+0022100521,possessions,away counted 98 vs box est 93.9
+0022100783,possessions,home counted 103 vs box est 99.7
+0022100789,possessions,away counted 100 vs box est 96.1
+0022100794,possessions,away counted 95 vs box est 91.1
+0022100797,possessions,away counted 101 vs box est 96.9
+0022100799,possessions,away counted 112 vs box est 107.8
+0022100800,possessions,away counted 101 vs box est 97.7
+0022100810,possessions,away counted 101 vs box est 97.8
+0022100812,possessions,home counted 95 vs box est 99.6
+0022100835,possessions,home counted 95 vs box est 90.9
+0022100851,possessions,home counted 100 vs box est 96.8
+0022100863,possessions,away counted 94 vs box est 90.6
+0022100867,possessions,home counted 94 vs box est 90.9
+0022100868,possessions,home counted 90 vs box est 86.9
+0022100871,possessions,home counted 120 vs box est 115.9
+0022100877,possessions,home counted 95 vs box est 91.9
+0022100878,possessions,home counted 103 vs box est 99.8
+0022100884,possessions,away counted 94 vs box est 90.4
+0022100885,possessions,away counted 109 vs box est 105.1
+0022100889,possessions,home counted 96 vs box est 92.3
+0022100890,possessions,home counted 105 vs box est 101.3
+0022100891,possessions,home counted 99 vs box est 95.9
+0022100899,possessions,home counted 123 vs box est 119.6
+0022100900,possessions,home counted 103 vs box est 99.8
+0022100910,possessions,home counted 103 vs box est 99.7
+0022100911,possessions,home counted 104 vs box est 100.8
+0022100914,possessions,away counted 99 vs box est 95.8
+0022100920,possessions,home counted 100 vs box est 97.0
+0022100922,possessions,away counted 98 vs box est 94.6
+0022100925,possessions,home counted 105 vs box est 101.9
+0022100944,possessions,home counted 106 vs box est 102.0
+0022100950,possessions,away counted 98 vs box est 94.4
+0022100952,possessions,away counted 98 vs box est 94.7
+0022100958,possessions,away counted 97 vs box est 100.2
+0022100969,possessions,away counted 99 vs box est 94.4
+0022100971,possessions,away counted 111 vs box est 106.7
+0022100972,possessions,home counted 94 vs box est 90.8
+0022100985,possessions,away counted 118 vs box est 113.4
+0022100990,possessions,home counted 95 vs box est 91.9
+0022100995,possessions,home counted 99 vs box est 95.0
+0022101004,possessions,away counted 97 vs box est 93.5
+0022101015,possessions,home counted 104 vs box est 98.8
+0022101016,possessions,home counted 101 vs box est 97.6
+0022101019,possessions,away counted 105 vs box est 101.6
+0022101020,possessions,home counted 99 vs box est 95.1
+0022101022,parser,lineup size home=3 away=3 at t=0
+0022101022,parser,lineup size home=2 away=2 at t=4310
+0022101022,parser,lineup size home=2 away=2 at t=4310
+0022101022,parser,lineup size home=2 away=2 at t=4310
+0022101022,parser,lineup size home=2 away=2 at t=5210
+0022101022,parser,lineup size home=4 away=2 at t=5680
+0022101022,parser,lineup size home=4 away=2 at t=5680
+0022101022,parser,lineup size home=4 away=2 at t=5680
+0022101022,parser,lineup size home=4 away=3 at t=5960
+0022101022,parser,lineup size home=3 away=3 at t=6350
+0022101022,parser,lineup size home=3 away=3 at t=7093
+0022101022,parser,lineup size home=3 away=3 at t=7200
+0022101022,parser,lineup size home=3 away=3 at t=8790
+0022101022,parser,lineup size home=3 away=4 at t=9010
+0022101022,parser,lineup size home=4 away=4 at t=9370
+0022101022,parser,lineup size home=3 away=4 at t=10110
+0022101022,parser,lineup size home=3 away=2 at t=10210
+0022101022,parser,lineup size home=3 away=2 at t=10210
+0022101022,parser,lineup size home=3 away=2 at t=10210
+0022101022,parser,lineup size home=3 away=2 at t=10210
+0022101022,parser,lineup size home=2 away=2 at t=11120
+0022101022,parser,lineup size home=2 away=3 at t=11300
+0022101022,parser,lineup size home=3 away=3 at t=12590
+0022101022,parser,lineup size home=3 away=3 at t=12590
+0022101022,parser,lineup size home=3 away=2 at t=13240
+0022101022,parser,lineup size home=3 away=3 at t=14400
+0022101022,parser,lineup size home=3 away=2 at t=17970
+0022101022,parser,lineup size home=3 away=2 at t=19790
+0022101022,parser,lineup size home=3 away=2 at t=19790
+0022101022,parser,lineup size home=3 away=2 at t=19790
+0022101022,parser,lineup size home=3 away=2 at t=19790
+0022101022,parser,lineup size home=3 away=2 at t=19790
+0022101022,parser,lineup size home=3 away=3 at t=21015
+0022101022,parser,lineup size home=3 away=3 at t=21572
+0022101022,parser,lineup size home=2 away=3 at t=21600
+0022101022,parser,lineup size home=3 away=3 at t=23470
+0022101022,parser,lineup size home=3 away=3 at t=23930
+0022101022,parser,lineup size home=3 away=3 at t=24560
+0022101022,parser,lineup size home=3 away=3 at t=25140
+0022101022,parser,lineup size home=3 away=2 at t=25440
+0022101022,parser,lineup size home=3 away=2 at t=25440
+0022101022,parser,lineup size home=3 away=2 at t=25870
+0022101022,parser,lineup size home=3 away=2 at t=26630
+0022101022,parser,lineup size home=3 away=3 at t=28656
+0022101022,parser,lineup size home=0 away=0 at t=28800
+0022101022,five_players,"home stints [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24] sizes [3, 2, 2, 4, 4, 3, 3, 4, 3, 3, 2, 2, 3, 3, 3, 3, 3, 3, 2, 3, 3, 3, 3, 3, 1]"
+0022101022,five_players,"away stints [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24] sizes [3, 2, 2, 2, 3, 3, 4, 4, 4, 2, 2, 3, 3, 2, 3, 2, 2, 3, 3, 3, 3, 2, 2, 3, 1]"
+0022101026,possessions,home counted 101 vs box est 97.4
+0022101030,possessions,home counted 106 vs box est 101.9
+0022101035,possessions,home counted 101 vs box est 96.6
+0022101037,possessions,home counted 99 vs box est 95.2
+0022101041,possessions,away counted 103 vs box est 99.5
+0022101043,possessions,away counted 110 vs box est 106.1
+0022101044,possessions,away counted 90 vs box est 85.2
+0022101046,possessions,home counted 92 vs box est 88.1
+0022101056,possessions,away counted 98 vs box est 94.6
+0022101069,possessions,home counted 92 vs box est 88.3
+0022101073,possessions,away counted 102 vs box est 98.6
+0022101079,possessions,away counted 99 vs box est 94.8
+0022101088,possessions,away counted 93 vs box est 89.9
+0022101100,possessions,home counted 90 vs box est 86.5
+0022101110,possessions,home counted 93 vs box est 89.9
+0022101115,possessions,away counted 95 vs box est 91.8
+0022101130,possessions,home counted 109 vs box est 104.7
+0022101132,possessions,home counted 94 vs box est 89.5
+0022101133,possessions,home counted 103 vs box est 100.0
+0022101147,possessions,home counted 92 vs box est 88.6
+0022101148,possessions,away counted 114 vs box est 111.0
+0022101152,possessions,away counted 98 vs box est 94.4
+0022101162,possessions,home counted 95 vs box est 91.0
+0022101170,possessions,home counted 99 vs box est 95.6
+0022101177,possessions,away counted 94 vs box est 90.9
+0022101192,possessions,away counted 99 vs box est 94.8
+0022101209,possessions,home counted 98 vs box est 94.6
+0022101215,possessions,home counted 98 vs box est 94.9
+0022101221,possessions,home counted 98 vs box est 94.8
+0022101230,possessions,away counted 98 vs box est 94.7

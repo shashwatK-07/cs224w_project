@@ -3,10 +3,9 @@ DECISIONS.md
 CS224W_Milestone_Report.tex
 CS224W_Milestone_Report.pdf
 
-# Data: raw API cache and generated tables (bad_data_log.csv is kept)
+# Data: raw API cache is shared out-of-band as a zip (too big for git);
+# interim/processed tables are small and committed (bad_data_log.csv is kept)
 data/raw/
-data/interim/
-data/processed/
 
 # Python
 .venv/
