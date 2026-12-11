@@ -5,6 +5,78 @@ targets). All numbers are from the quick suite: one configuration per encoder (d
 dropout 0.2 for the real target), seed 0, trained full-batch on 114,262 training stints from
 2021-22 to 2024-25. Units are points per 100 possessions unless stated.
 
+## Update (2026-12-10): three seeds and a stint-building fix
+
+The sections after this one are the original single-seed write-up and are left as they were. Two things were
+added: the full grid with three seeds (`model_results_seeds.md`, from `python scripts/run_models.py --seeds 0 1 2
+--skip-synthetic` and `python -m synergy.seeds`), and a fix to how free-throw trips are closed, with its results
+in `ftfix/`. The new comparisons average the three seeds' predictions ("seed ensemble") and keep the game
+bootstrap; the lineup-level comparison now has its own paired bootstrap over lineups (`seeds.py`).
+
+**Three seeds, grid-selected configurations, data as before.** The grid picked ED-HNN depth 2, AllSet depth 1
+width 32 and HypergraphConv depth 3 (DeepSets unchanged); validation gains over the quick configurations are in
+the third decimal.
+
+| seed ensemble vs RAPM | test 2 (2025-26) | test 3 (unseen) | no garbage, n_s > 2 | lineups, 2025-26 (84) |
+|---|---|---|---|---|
+| DeepSets | -5.67 [-8.66, -2.22] * | -5.42 * | -2.48 [-5.64, +0.79] | -5.10 [-9.98, -0.02] * |
+| ED-HNN d2 | -6.29 [-9.39, -2.63] * | -6.25 * | -2.85 [-5.71, +0.29] | -5.83 [-11.63, -0.21] * |
+| AllSet d1 w32 | -8.39 [-11.15, -5.55] * | -8.00 * | -5.20 [-7.68, -2.69] * | -4.42 [-8.77, +0.10] |
+| HypergraphConv d3 | -5.42 [-9.57, -0.98] * | -5.38 * | -0.48 [-4.58, +3.51] | -3.99 [-11.71, +3.26] |
+
+* The headline holds across seeds: every encoder beats RAPM on the held-out season and on unseen lineups.
+* The short-stint caveat (fact 1 below) is weaker than the single-seed run suggested. Tuned AllSet is
+  significantly better than RAPM on non-garbage stints of more than two possessions in all three seeds
+  (-5.9 / -3.6 / -4.5), and on 2 < n_s <= 5 (-6.9 [-10.6, -2.9]). The other three are not, and most of every
+  model's gain is still in n_s <= 2. Whether AllSet's gain survives a context head was not run for this
+  configuration (see "Still open").
+* At the lineup level on the *realised* margin, ED-HNN and DeepSets now clear zero over the held-out season,
+  where the single seed "pointed the same way but did not clear zero". The effect is about 2% of lineup RMSE
+  (12.21 vs 12.45).
+* HypergraphConv at depth 3 is unstable across seeds (no-garbage n_s > 2: +6.5 / -2.4 / +0.3). AllSet, the
+  least reliable encoder on the planted targets, is the most consistent on the real one. Message passing still
+  shows no systematic advantage over DeepSets; the spread between seeds is as large as that between encoders.
+
+**The free-throw trip fix.** After a missed non-final free throw the league logs a dead-ball team "rebound".
+The builder treated it as the end of the trip, so a substitution logged after it was applied before the last
+free throw, which then went, with its possession, to the incoming lineup. That happens about 1.7 times per game
+(about 10,000 trips), almost all in very short stints, the stints this project's caveats are about. Fixed in
+`stints.py`, behind `stints.deadball_rebound_keeps_trip` in `config.yaml`. The switch is **off by default** so
+that the committed tables and every report except `ftfix/` stay reproducible; switching it on is the correct
+rule and is the recommended setting for any rerun. With it on: 184,381 stints instead of 184,784, 19% fewer
+zero-possession stints, the same total possessions, and RAPM's validation wRMSE 101.309 (the targets changed,
+so this is not comparable with 101.363).
+
+Quick configurations, three seeds, corrected tables (`ftfix/model_results_seeds*.md`):
+
+| | test 2 vs RAPM | no garbage, n_s > 2, vs RAPM | test 2 vs context-only, with context head | no garbage, n_s > 2, vs context-only |
+|---|---|---|---|---|
+| DeepSets | -6.19 * | -2.96 [-6.25, +0.53] | -1.76 [-10.00, +7.30] | +2.01 |
+| ED-HNN d1 | -5.71 * | -3.01 [-5.89, -0.13] * | -5.26 [-13.17, +3.66] | -2.23 |
+| AllSet d1 w64 | -7.00 * | -4.53 [-6.96, -1.93] * | -11.67 [-19.48, -3.03] * | -6.45 [-13.85, +0.42] |
+| HypergraphConv d1 | -6.13 * | -3.10 [-7.04, +0.71] | -5.31 [-14.64, +5.44] | +1.26 |
+
+* With the fix, all four encoders improve on RAPM on longer non-garbage stints in every seed, and ED-HNN and
+  AllSet do so significantly. Part of the "gain only in short stints" pattern was therefore the misattributed
+  free throws, which sit in exactly those stints.
+* Against the context-only model (check A, now seeded), three encoders add nothing significant once situation
+  is modelled, as before. AllSet + context is significantly better than context only on the held-out season
+  and on unseen lineups and borderline on the longer stints, and by stint length its remaining gain is again
+  mostly in n_s <= 2.
+* The context-only model is significantly *worse* than RAPM at the lineup level (13.34 vs 12.52 RMSE over
+  2025-26 lineups); it improves stint-level error by predicting situation, not lineups.
+
+**Revised reading.** The original conclusion stands for three of the four encoders: their edge over RAPM is
+situational. AllSet is the exception. Its gain over RAPM reaches the longer stints in every seed, with or
+without the fix, and it is the only encoder that still adds something on top of the context head. That is
+the most promising lead for a lineup-chemistry claim. It is still small (about 5 squared points per 100, well
+under 0.1 of RMSE), and it rests on one encoder.
+
+**Still open.** (1) Tuned AllSet (d1 w32) with a context head, at three seeds, on the corrected tables: the
+direct test of the lead above. (2) Rerunning the remaining reports with the fix on (`run_checks.sh`,
+`run_targets.sh`, `run_seeds.sh`, `run_multiorder.sh`, synthetic). (3) The expected-points lineup result at three
+seeds (`scripts/run_seeds.sh`, part B), which was not run.
+
 ## What was built
 
 * **Hypergraph** (`hypergraph.py`): 2,867 player-season nodes with 26 z-scored features from the
@@ -265,8 +337,7 @@ orders with dense data give the optimiser an easier path; they do not raise the 
 
 ## Not done
 
-* Only one seed and one configuration per encoder were run (`scripts/run_models.py --quick`); the
-  full grid with three seeds (`python scripts/run_models.py --seeds 0 1 2 --skip-synthetic`, about
-  one to two CPU hours) would give seed-averaged headline numbers.
+* ~~Only one seed and one configuration per encoder were run.~~ Done on 2026-12-10: see "Update" at the top
+  and `model_results_seeds.md` (`model_results.md` now lists every grid configuration and seed).
 * Per-lineup synergy rankings for the 2025-26 season can be read off `preds_*.parquet` (`synergy`
   column) for a qualitative check against known good and bad lineups.
