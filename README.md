@@ -70,7 +70,4 @@ python -m pytest                                             # stint and possess
   planted-synergy targets, expected-points and process targets.
 
 - [fetch.py](src/synergy/fetch.py), [config.py](src/synergy/config.py): the original rate-limited scraper that
-  filled `data/raw/` (reads the `paths` / `fetch` keys of `config.yaml`).
-
-Legacy, broken by the rebuilt `stints.py` (it no longer has `parse_game`): `build_stints.py` and
-`scripts/milestone_stats.py`, the milestone-era pipeline. Kept for reference; delete or port if needed.
+  filled `data/raw/` (reads the `paths` / `fetch` keys of `config.yaml`). Legacy, broken by the rebuilt `stints.py` (it no longer has `parse_game`): `build_stints.py` and `scripts/milestone_stats.py`, the milestone-era pipeline. Kept for reference; delete or port if needed.
