@@ -26,7 +26,7 @@ NOTEBOOK = "CS224W_Lineup_Synergy.ipynb"
 DRIVE_FOLDER = "CS224W Lineup Synergy"
 
 INCLUDE = ["config.yaml", "pyproject.toml", "README.md", "DECISIONS.md", "data/bad_data_log.csv",
-           "src/synergy/*.py", "tests/*.py", "reports/*.md", "scripts/*.py", "scripts/*.sh",
+           "src/synergy/*.py", "tests/*.py", "reports/*.md", "reports/ftfix/*.md", "scripts/*.py", "scripts/*.sh",
            "data/raw/LeagueDashPlayerStats/*.json", "data/raw/LeagueDashPlayerBioStats/*.json"]
 EXCLUDE = {"src/synergy/build_stints.py", "src/synergy/fetch.py", "src/synergy/config.py",
            "scripts/milestone_stats.py", "scripts/probe_game.py", "scripts/fetch_player_stats.py",
