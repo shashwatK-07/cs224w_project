@@ -1,305 +1,391 @@
-"""Build stints (same ten players on the floor) from PlayByPlayV3 + GameRotation.
+"""Build stints and count possessions for one game.
 
-Lineups: PBP substitution events only carry the outgoing player, so the
-on-court set after any substitution is read from GameRotation (in/out times
-in tenths of a second from tip-off). PBP order still decides *when* a
-lineup change takes effect, which is what the free-throw rule needs.
+A stint is a maximal stretch with the same ten players on the floor. For each stint we record the
+two lineups, points for each side, and each side's possessions. Rules (see config.yaml and the
+milestone report):
 
-Rules implemented (see DECISIONS.md, "Possession and split rules"):
-  * A possession ends on a made FG (or at the and-one FT that follows it),
-    a defensive rebound, a turnover, a made last FT of a trip, or the end
-    of a period if the team had the ball.
-  * Technical, flagrant and clear-path FTs never end a possession.
-  * Subs that happen during an FT trip take effect after the trip resolves,
-    so all of the trip's points and possessions go to the foul lineup.
-  * A new period does not start a new stint if the same ten players stay on.
+  * A possession ends on a made field goal (or on the and-one free throw that follows it), a
+    defensive rebound, a turnover, the made last free throw of a trip, or the end of a period.
+    Technical, flagrant and clear-path free throws never end a possession.
+  * If the ball changes hands without one of those events being recorded (for example a jump ball
+    after a miss), the previous team's open possession is closed when the other team acts.
+  * Substitutions made while a free-throw trip is open are deferred until the trip resolves.
+  * A period break does not start a new stint when the same ten players stay on.
 """
 from __future__ import annotations
 
 import re
 from dataclasses import dataclass, field
 
-import pandas as pd
+from .clock import game_time, period_len, period_start, clock_tenths
+from .lineups import SUB_RE, Roster, build_roster, period_starters, resolve_incoming
 
-from .fetch import result_set
+FT_RE = re.compile(r"^Free Throw(?: (Flagrant|Clear Path))? (\d) of (\d)$")
 
-PERIOD_LEN = {True: 7200, False: 3000}  # tenths: regulation / overtime
-
-# Action types that can sit between a play and its follow-up without
-# changing who has the ball.
-PASSIVE = {"Substitution", "Timeout", "", "Instant Replay", "Stoppage",
-           "Ejection", "Foul", "Violation"}
-
-FT_RE = re.compile(r"(\d) of (\d)")
+# Shot buckets for the expected-points target: attempts and makes per bucket are kept per stint and
+# side, and league make rates per bucket are fitted later on training stints (process.py).
+BUCKETS = ["dunk", "layup", "short2", "mid2", "long2", "three", "deep3"]
+BOX_KEYS = ["FGA", "FGM", "FG3A", "FG3M", "FTA", "FTM", "TOV", "OREB", "DREB", "AST"] + \
+           [f"SA_{b}" for b in BUCKETS] + [f"SM_{b}" for b in BUCKETS]
 
 
-def period_start(period: int) -> int:
-    return (period - 1) * 7200 if period <= 4 else 28800 + (period - 5) * 3000
+def shot_bucket(a: dict) -> str:
+    v = int(a.get("shotValue") or 2)
+    sub = (a.get("subType") or "").lower()
+    d = a.get("shotDistance") or 0            # 0 also stands for "not recorded"
+    if v == 3:
+        return "deep3" if d >= 27 else "three"
+    if "dunk" in sub:
+        return "dunk"
+    if "layup" in sub or "tip" in sub or "putback" in sub:
+        return "layup"
+    if d <= 0:
+        return "mid2"                          # distance missing: the modal two-point jump shot
+    return "short2" if d < 8 else ("mid2" if d < 17 else "long2")
 
 
-def clock_seconds(clock: str) -> float:
-    """'PT06M07.00S' -> 367.0 seconds remaining."""
-    m = re.match(r"PT(\d+)M([\d.]+)S", clock)
-    return int(m.group(1)) * 60 + float(m.group(2))
+def _box() -> dict:
+    return dict.fromkeys(BOX_KEYS, 0)
 
-
-def elapsed_tenths(period: int, clock: str) -> int:
-    length = PERIOD_LEN[period <= 4]
-    return period_start(period) + length - round(clock_seconds(clock) * 10)
-
-
-def ft_info(a: dict):
-    """Return (k, n, ends_possession_eligible) for a free throw, or None."""
-    sub = a["subType"] or ""
-    if "Technical" in sub:
-        return None
-    m = FT_RE.search(sub)
-    if not m:
-        return None
-    retains_ball = "Flagrant" in sub or "Clear Path" in sub
-    return int(m.group(1)), int(m.group(2)), not retains_ball
-
-
-def is_made_ft(a: dict) -> bool:
-    return not a["description"].startswith("MISS")
-
-
-# ---- rotation ---------------------------------------------------------------
-
-class Rotation:
-    def __init__(self, rot_json: dict):
-        frames = [result_set(rot_json, n) for n in ("HomeTeam", "AwayTeam")]
-        df = pd.concat(frames, ignore_index=True)
-        df["PERSON_ID"] = df["PERSON_ID"].astype(str)
-        df["TEAM_ID"] = df["TEAM_ID"].astype(str)
-        self.df = df
-
-    def on_court(self, team_id: str, t: int) -> frozenset[str]:
-        """Players on the floor just after time t (tenths)."""
-        d = self.df
-        q = t + 1
-        m = (d.TEAM_ID == team_id) & (d.IN_TIME_REAL <= q) & (d.OUT_TIME_REAL > q)
-        return frozenset(d.loc[m, "PERSON_ID"])
-
-
-# ---- stint accumulation -------------------------------------------------------
 
 @dataclass
 class Stint:
-    home: frozenset
-    away: frozenset
-    period: int
-    start_t: int
-    start_clock: float
-    start_margin: int          # home - away at stint start
-    end_t: int = 0
+    idx: int
+    period_start: int
+    t_start: int
+    home: tuple[int, ...]
+    away: tuple[int, ...]
+    margin_start: int           # home minus away at the start, for the garbage-time flag
+    clock_start: int            # tenths remaining in the period at the start
+    period_end: int = 0
+    t_end: int = 0
     pts_home: int = 0
     pts_away: int = 0
     poss_home: int = 0
     poss_away: int = 0
-    notes: list = field(default_factory=list)
+    n_events: int = 0
+    period_end_poss: int = 0    # possessions closed by a period ending (both teams)
+    home_box: dict = field(default_factory=_box)   # per-side counts inside the stint (process targets)
+    away_box: dict = field(default_factory=_box)
+
+    def touched(self) -> bool:
+        return self.n_events > 0 or self.pts_home or self.pts_away or self.poss_home or self.poss_away
 
 
-class GameParser:
-    def __init__(self, game_id, home_id, away_id, pbp_json, rot_json):
+@dataclass
+class GameResult:
+    game_id: str
+    home_team: int
+    away_team: int
+    stints: list[Stint]
+    team_stats: dict[int, dict]          # per-team counts from play-by-play (FGA, OREB, ...)
+    final: dict[str, int]                # final score from the last period-end event
+    notes: list[str]
+    rotation_ok: dict[int, bool]
+    lineup_errors: list[str] = field(default_factory=list)
+
+
+class StintBuilder:
+    def __init__(self, game_id: str, actions: list[dict], rotation: dict, box: dict | None,
+                 player_index: list[dict] | None = None, season_year: int = 0, season_roster: dict | None = None):
         self.game_id = game_id
-        self.home, self.away = str(home_id), str(away_id)
-        self.actions = pbp_json["game"]["actions"]
-        self.rot = Rotation(rot_json)
+        self.actions = actions
+        self.home, self.away = rotation["home"], rotation["away"]
+        self.teams = (self.home, self.away)
+        self.last_period = max(a["period"] for a in actions)
+        self.game_end = period_start(self.last_period) + period_len(self.last_period)
+        self.ros: Roster = build_roster(actions, rotation, box, self.game_end, player_index, season_year, season_roster)
+        self.stats = {t: dict(FGA=0, FGM=0, FG3A=0, FG3M=0, FTA=0, FTM=0, OREB=0, TEAM_OREB=0, DREB=0, TEAM_DREB=0,
+                              TOV=0, PTS=0, POSS=0, PERIOD_END_POSS=0, HEAVES=0, TRIPS=0, AND1=0, FT1_OTHER=0,
+                              TECH_FTA=0, FLAG_FTA=0, EMPTY_END=0, DEADBALL_REB=0) for t in self.teams}
         self.stints: list[Stint] = []
-        self.issues: list[str] = []
-        self.score = [0, 0]  # home, away
+        self.errors: list[str] = []
         # possession state
-        self.pending_fg = None     # (team, stint) after a made FG, awaiting and-one
-        self.pending_miss = None   # (team, stint) after a miss, awaiting rebound
-        self.open_team = None      # team with the ball now
-        self.open_clock = 0.0      # clock (s remaining) when it got the ball
-        # sub deferral during FT trips
-        self.deferred_t = None
+        self.ball: int | None = None
+        self.open = {t: False for t in self.teams}
+        self.pending_fg = None       # (team, stint) a made FG waiting to see whether an and-one follows
+        self.pending_miss = None     # (team, stint, origin) a miss waiting for its rebound
         self.trip_open = False
-        # team offensive rebounds: excluded from box-score OREB, needed by the check
-        self.team_oreb = {"home": 0, "away": 0}
+        self.deferred: list[tuple[int, int, int]] = []
+        self.on = {t: set() for t in self.teams}
+        self.score = {self.home: 0, self.away: 0}
+        self.started: set[int] = set()
+        self.causes: dict[str, int] = {}
 
-    # -- helpers --
-    def side(self, team) -> str:
-        return "home" if str(team) == self.home else "away"
+    # ----- helpers -------------------------------------------------------------------------
+    def other(self, team: int) -> int:
+        return self.away if team == self.home else self.home
 
-    def other(self, team) -> str:
-        return self.away if str(team) == self.home else self.home
+    def team_of_action(self, a: dict) -> int | None:
+        """Team acting; team-level events carry teamId 0 and personId equal to the team id."""
+        if a["teamId"]:
+            return a["teamId"]
+        if a["personId"] in self.teams:
+            return a["personId"]
+        return None
 
     @property
-    def cur(self) -> Stint | None:
-        return self.stints[-1] if self.stints else None
+    def cur(self) -> Stint:
+        return self.stints[-1]
 
-    def end_poss(self, team, stint=None, clock=0.0):
-        s = stint or self.cur
-        setattr(s, f"poss_{self.side(team)}", getattr(s, f"poss_{self.side(team)}") + 1)
-        self.open_team = self.other(team)
-        self.open_clock = clock
+    def new_stint(self, period: int, t: int, clock: int) -> None:
+        home, away = tuple(sorted(self.on[self.home])), tuple(sorted(self.on[self.away]))
+        if self.stints:
+            s = self.cur
+            if s.home == home and s.away == away:
+                return
+            if not s.touched():            # nothing happened: overwrite instead of keeping a 0-length stint
+                self.stints.pop()
+            else:
+                s.period_end, s.t_end = period, t
+        self.stints.append(Stint(idx=len(self.stints), period_start=period, t_start=t, home=home, away=away,
+                                 margin_start=self.score[self.home] - self.score[self.away], clock_start=clock))
 
-    def set_lineups(self, t, period, clock):
-        h = self.rot.on_court(self.home, t)
-        a = self.rot.on_court(self.away, t)
-        if len(h) != 5 or len(a) != 5:
-            self.issues.append(f"lineup size home={len(h)} away={len(a)} at t={t}")
-        c = self.cur
-        if c and c.home == h and c.away == a:
-            return
-        if c:
-            c.end_t = t
-        self.stints.append(Stint(h, a, period, t, clock, self.score[0] - self.score[1]))
+    def end_poss(self, team: int, stint: Stint | None, by_period_end: bool = False, cause: str = "?") -> None:
+        stint = stint or self.cur
+        self.causes[cause] = self.causes.get(cause, 0) + 1
+        if team == self.home:
+            stint.poss_home += 1
+        else:
+            stint.poss_away += 1
+        self.stats[team]["POSS"] += 1
+        if by_period_end:
+            stint.period_end_poss += 1
+            self.stats[team]["PERIOD_END_POSS"] += 1
+        self.open[team] = False
+        self.ball = self.other(team)
+        self.open[self.ball] = False
 
-    def trip_follows(self, i) -> bool:
-        """Is the next ball-relevant action after index i a (non-tech) FT trip shot?"""
-        for a in self.actions[i + 1:]:
-            if a["actionType"] == "Free Throw":
-                if ft_info(a) is not None:
-                    return True
-                continue  # technical FT: keep looking
-            if a["actionType"] in PASSIVE:
-                continue
-            return False
-        return False
-
-    def flush_deferred(self, period, clock):
-        if self.deferred_t is not None and not self.trip_open:
-            self.set_lineups(self.deferred_t, period, clock)
-            self.deferred_t = None
-
-    def resolve_pending_fg(self):
+    def resolve_pending(self) -> None:
+        """A made FG with no and-one, or a miss with no rebound recorded, ends that possession."""
         if self.pending_fg:
             team, stint = self.pending_fg
-            self.end_poss(team, stint, self.open_clock_hint)
             self.pending_fg = None
+            if self.open[team]:
+                self.end_poss(team, stint, cause="fgm")
+        if self.pending_miss:
+            team, stint, origin = self.pending_miss
+            self.pending_miss = None
+            if self.open[team]:
+                self.end_poss(team, stint, cause=f"miss_no_rebound_{origin}")
 
-    # -- main loop --
-    def parse(self) -> list[dict]:
-        for i, a in enumerate(self.actions):
-            typ, period = a["actionType"], a["period"]
-            clock = clock_seconds(a["clock"])
-            t = elapsed_tenths(period, a["clock"])
-            team = str(a["teamId"]) if a["teamId"] else None
-            if team is None and str(a["personId"]) in (self.home, self.away):
-                team = str(a["personId"])  # team rebounds/turnovers: teamId 0, personId = team
-            self.open_clock_hint = clock
+    def offense_acts(self, team: int) -> None:
+        """Team `team` does something on offense: close the other side's open possession first."""
+        o = self.other(team)
+        if self.ball == o and self.open[o]:
+            self.pending_fg = None
+            self.pending_miss = None
+            self.end_poss(o, None, cause="other_team_acts")
+        self.ball = team
+        self.open[team] = True
 
-            if typ == "period" and a["subType"] == "start":
-                self.set_lineups(t, period, clock)
-                self.open_team, self.pending_miss, self.pending_fg = None, None, None
+    def sbox(self, team: int) -> dict:
+        return self.cur.home_box if team == self.home else self.cur.away_box
+
+    def add_points(self, team: int, pts: int) -> None:
+        self.score[team] += pts
+        self.stats[team]["PTS"] += pts
+        if team == self.home:
+            self.cur.pts_home += pts
+        else:
+            self.cur.pts_away += pts
+
+    def apply_sub(self, team: int, out_pid: int, in_pid: int, period: int, t: int, clock: int) -> None:
+        if out_pid not in self.on[team]:
+            self.errors.append(f"P{period} t={t}: {out_pid} subbed out of team {team} but not on floor {sorted(self.on[team])}")
+        self.on[team].discard(out_pid)
+        if in_pid in self.on[team]:
+            self.errors.append(f"P{period} t={t}: {in_pid} subbed in for team {team} but already on floor")
+        self.on[team].add(in_pid)
+        self.new_stint(period, t, clock)
+
+    def flush_deferred(self, period: int, t: int, clock: int) -> None:
+        for team, out_pid, in_pid in self.deferred:
+            self.apply_sub(team, out_pid, in_pid, period, t, clock)
+        self.deferred = []
+
+    # ----- main loop -----------------------------------------------------------------------
+    def start_period(self, period: int) -> None:
+        if period in self.started:
+            return
+        self.started.add(period)
+        prev = {t: set(self.on[t]) for t in self.teams}
+        for t in self.teams:
+            self.on[t] = period_starters(self.actions, self.ros, period, t, prev[t] or None)
+        self.ball = None
+        self.open = {t: False for t in self.teams}
+        self.pending_fg = self.pending_miss = None
+        self.trip_open = False
+        self.deferred = []
+        self.new_stint(period, period_start(period), period_len(period))
+
+    def end_period(self, period: int, a: dict) -> None:
+        self.resolve_pending()
+        for t in self.teams:
+            if self.open[t]:
+                self.end_poss(t, None, by_period_end=True, cause="period_end")
+        if self.ball is not None and not self.open[self.ball]:
+            self.stats[self.ball]["EMPTY_END"] += 1       # had the ball at the buzzer without an event
+        self.trip_open = False
+        self.flush_deferred(period, game_time(period, a["clock"]), 0)
+        self.open = {t: False for t in self.teams}
+        if a["scoreHome"] != "":
+            sh, sa = int(a["scoreHome"]), int(a["scoreAway"])
+            if (sh, sa) != (self.score[self.home], self.score[self.away]):
+                self.ros.notes.append(f"score after P{period}: counted {self.score[self.home]}-{self.score[self.away]} vs play-by-play {sh}-{sa}")
+
+    def run(self) -> GameResult:
+        period = 0
+        for a in self.actions:
+            typ = a["actionType"]
+            if a["period"] != period:
+                period = a["period"]
+                self.start_period(period)
+            t = game_time(period, a["clock"])
+            clock = clock_tenths(a["clock"])
+            team = self.team_of_action(a)
+
+            if typ == "period":
+                if a["subType"] == "start":
+                    self.start_period(period)
+                elif a["subType"] == "end":
+                    self.end_period(period, a)
                 continue
-
             if typ == "Substitution":
-                if self.trip_open or self.trip_follows(i):
-                    self.deferred_t = t
-                    self.trip_open = True
+                m = SUB_RE.match(a["description"])
+                in_pid = self.ros.sub_cache.get(a["actionNumber"])
+                if in_pid is None and m:
+                    in_pid = resolve_incoming(self.ros, team, m.group(1), t, self.on[team], a["actionNumber"])
+                    if in_pid is not None:
+                        self.ros.sub_cache[a["actionNumber"]] = in_pid
+                if in_pid is None:
+                    self.errors.append(f"P{period} t={t}: unresolved substitution {a['description']!r}")
+                    continue
+                if in_pid == -1:          # duplicate line: the player is already on the floor
+                    continue
+                if self.trip_open:
+                    self.deferred.append((team, a["personId"], in_pid))
                 else:
-                    self.set_lineups(t, period, clock)
+                    self.apply_sub(team, a["personId"], in_pid, period, t, clock)
                 continue
-
-            # and-one check before resolving a pending made FG
-            fi = ft_info(a) if typ == "Free Throw" else None
-            if self.pending_fg and typ not in PASSIVE:
-                and_one = (fi is not None and fi[:2] == (1, 1)
-                           and team == self.pending_fg[0])
-                if and_one:
-                    self.pending_fg = None   # possession now ends at this FT
-                elif not (typ == "Free Throw" and fi is None):  # skip technicals
-                    self.resolve_pending_fg()
-
-            # Live play after a trip (e.g. a missed last FT with no recorded
-            # rebound) closes the trip; deferred subs take effect first.
-            if self.trip_open and typ in ("Made Shot", "Missed Shot", "Turnover", "Jump Ball"):
+            if team is None or typ in ("", "Timeout", "Instant Replay", "Ejection", "Foul", "Jump Ball", "Violation"):
+                continue
+            if self.trip_open and typ != "Free Throw":
+                # A shot, rebound or turnover means the trip is over even if its last free throw is missing.
                 self.trip_open = False
-                self.flush_deferred(period, clock)
-
-            self._add_points(a)
+                self.flush_deferred(period, t, clock)
+            self.cur.n_events += 1
+            st = self.stats[team]
 
             if typ == "Made Shot":
-                self.pending_miss = None
+                self.resolve_pending()
+                self.offense_acts(team)
+                st["FGA"] += 1; st["FGM"] += 1
+                b = self.sbox(team); k = shot_bucket(a)
+                b["FGA"] += 1; b["FGM"] += 1; b[f"SA_{k}"] += 1; b[f"SM_{k}"] += 1
+                if " AST)" in (a["description"] or ""):
+                    b["AST"] += 1
+                if a["shotValue"] == 3:
+                    st["FG3A"] += 1; st["FG3M"] += 1
+                    b["FG3A"] += 1; b["FG3M"] += 1
+                self.add_points(team, int(a["shotValue"]))
                 self.pending_fg = (team, self.cur)
-                self.open_team = team
-            elif typ == "Missed Shot":
-                self.pending_miss = (team, self.cur)
-                self.open_team = team
+            elif typ == "Missed Shot" or typ == "Heave":
+                self.resolve_pending()
+                self.offense_acts(team)
+                if typ == "Heave":
+                    st["HEAVES"] += 1
+                else:
+                    st["FGA"] += 1
+                    b = self.sbox(team); b["FGA"] += 1; b[f"SA_{shot_bucket(a)}"] += 1
+                    if a["shotValue"] == 3:
+                        st["FG3A"] += 1; b["FG3A"] += 1
+                self.pending_miss = (team, self.cur, "heave" if typ == "Heave" else "fga")
             elif typ == "Rebound":
-                if self.pending_miss and team:
-                    miss_team, stint = self.pending_miss
-                    if team != miss_team:
-                        self.end_poss(miss_team, stint, clock)
-                    elif not a["teamId"]:
-                        self.team_oreb[self.side(team)] += 1
-                    self.open_team = team
+                is_team = a["teamId"] == 0
+                if self.pending_miss:
+                    miss_team, stint, origin = self.pending_miss
                     self.pending_miss = None
-                    if self.trip_open and self.deferred_t is not None:
-                        self.trip_open = False
-                        self.flush_deferred(period, clock)
-            elif typ == "Turnover" and team and "No Turnover" not in (a["subType"] or ""):
-                self.pending_miss = None
-                self.end_poss(team, None, clock)
-            elif typ == "Free Throw" and fi is not None:
-                k, n, can_end = fi
-                self.open_team = team
+                    if team != miss_team:
+                        st["TEAM_DREB" if is_team else "DREB"] += 1
+                        self.sbox(team)["DREB"] += 1
+                        self.end_poss(miss_team, stint, cause=f"dreb_after_{origin}")
+                    else:
+                        st["TEAM_OREB" if is_team else "OREB"] += 1
+                        self.sbox(team)["OREB"] += 1
+                        self.causes[f"oreb_after_{origin}_{'team' if is_team else 'player'}"] = self.causes.get(f"oreb_after_{origin}_{'team' if is_team else 'player'}", 0) + 1
+                        self.ball = team; self.open[team] = True
+                else:
+                    # Rebound without a live miss. The league logs a team "rebound" after a missed
+                    # non-final free throw (1 of 2, technical, ...): a dead-ball rebound that neither
+                    # ends nor continues a possession. A rebound by the other side while the ball
+                    # team has an open possession is treated as a change of possession.
+                    if is_team:
+                        st["DEADBALL_REB"] += 1
+                    elif self.ball is not None and team != self.ball and self.open[self.ball]:
+                        st["DREB"] += 1; self.sbox(team)["DREB"] += 1
+                        self.end_poss(self.ball, None, cause="dreb_no_pending")
+                    elif self.ball == team:
+                        st["OREB"] += 1; self.sbox(team)["OREB"] += 1
+            elif typ == "Turnover":
+                if "No Turnover" in (a["subType"] or ""):
+                    continue
+                self.resolve_pending()
+                self.offense_acts(team)
+                st["TOV"] += 1; self.sbox(team)["TOV"] += 1
+                self.end_poss(team, None, cause="tov")
+            elif typ == "Free Throw":
+                made = not a["description"].startswith("MISS")
+                st["FTA"] += 1; self.sbox(team)["FTA"] += 1
+                if made:
+                    st["FTM"] += 1; self.sbox(team)["FTM"] += 1
+                    self.add_points(team, 1)
+                sub = a["subType"] or ""
+                m = FT_RE.match(sub)
+                if m is None:                       # technical free throw: no possession change
+                    st["TECH_FTA"] += 1
+                    continue
+                kind, k, n = m.group(1), int(m.group(2)), int(m.group(3))
+                if kind is not None:
+                    st["FLAG_FTA"] += 1
+                if k == 1 and self.trip_open:            # a new trip starts while the old one never closed
+                    self.trip_open = False
+                    self.flush_deferred(period, t, clock)
+                can_end = kind is None
+                and_one = (k == n == 1 and kind is None and self.pending_fg is not None and self.pending_fg[0] == team)
+                if and_one:
+                    self.pending_fg = None
+                    st["AND1"] += 1
+                elif k == 1:
+                    self.resolve_pending()
+                    if kind is None:
+                        st["TRIPS" if n >= 2 else "FT1_OTHER"] += 1
+                self.offense_acts(team)
                 if k < n:
                     self.trip_open = True
-                elif can_end:  # last FT of a trip
-                    if is_made_ft(a):
-                        self.end_poss(team, None, clock)
-                        self.trip_open = False
-                    else:
-                        self.pending_miss = (team, self.cur)  # trip resolves at rebound
-                else:  # flagrant / clear path: ball retained, trip over
-                    self.trip_open = False
-                if not self.trip_open:
-                    self.flush_deferred(period, clock)
-            elif typ == "period" and a["subType"] == "end":
-                self.resolve_pending_fg()
-                if self.pending_miss:
-                    self.end_poss(self.pending_miss[0], self.pending_miss[1], 0.0)
-                elif self.open_team and self.open_clock > 0:
-                    self.end_poss(self.open_team, None, 0.0)
-                self.pending_miss = None
+                    continue
                 self.trip_open = False
-                self.flush_deferred(period, clock)
-                self.cur.end_t = t
-
-        return [self._row(k, s) for k, s in enumerate(self.stints)]
-
-    def _add_points(self, a):
-        if a["scoreHome"] == "" or a["scoreAway"] == "":
-            return
-        h, w = int(a["scoreHome"]), int(a["scoreAway"])
-        dh, dw = h - self.score[0], w - self.score[1]
-        if dh or dw:
-            self.cur.pts_home += dh
-            self.cur.pts_away += dw
-            self.score = [h, w]
-
-    def _row(self, k: int, s: Stint) -> dict:
-        n_s = (s.poss_home + s.poss_away) / 2
-        return {
-            "game_id": self.game_id,
-            "stint_idx": k,
-            "home_team_id": self.home,
-            "away_team_id": self.away,
-            "home_players": "|".join(sorted(s.home)),
-            "away_players": "|".join(sorted(s.away)),
-            "period": s.period,
-            "start_t": s.start_t,
-            "end_t": s.end_t,
-            "seconds": (s.end_t - s.start_t) / 10,
-            "start_clock": s.start_clock,
-            "start_margin": s.start_margin,
-            "pts_home": s.pts_home,
-            "pts_away": s.pts_away,
-            "poss_home": s.poss_home,
-            "poss_away": s.poss_away,
-            "n_s": n_s,
-            "y_s": 100 * (s.pts_home - s.pts_away) / n_s if n_s > 0 else float("nan"),
-        }
+                if can_end and (and_one or n >= 2):
+                    if made:
+                        self.end_poss(team, None, cause="ft_and1_made" if and_one else "ft_made")
+                    else:
+                        self.pending_miss = (team, self.cur, "ft_and1" if and_one else "ft")
+                # 1-of-1 without a pending FG (away-from-play foul): the shooting team keeps the ball.
+                self.flush_deferred(period, t, clock)
+        # finish
+        if self.stints:
+            self.cur.period_end, self.cur.t_end = period, self.game_end
+        final = {"home": self.score[self.home], "away": self.score[self.away]}
+        self.stints = [s for s in self.stints if s.touched() or s.t_end > s.t_start]
+        for i, s in enumerate(self.stints):
+            s.idx = i
+        res = GameResult(self.game_id, self.home, self.away, self.stints, self.stats, final,
+                         self.ros.notes, self.ros.rotation_ok, self.errors)
+        res.causes = self.causes
+        return res
 
 
-def parse_game(game_id, home_id, away_id, pbp_json, rot_json):
-    """Return (stints DataFrame, issue strings, team offensive rebounds by side)."""
-    p = GameParser(game_id, home_id, away_id, pbp_json, rot_json)
-    df = pd.DataFrame(p.parse())
-    return df, p.issues, p.team_oreb
+def build_game(game_id: str, actions: list[dict], rotation: dict, box: dict | None,
+               player_index: list[dict] | None = None, season_year: int = 0,
+               season_roster: dict | None = None) -> GameResult:
+    return StintBuilder(game_id, actions, rotation, box, player_index, season_year, season_roster).run()
