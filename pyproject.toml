@@ -12,6 +12,11 @@ dependencies = [
     "pandas>=2.0",
     "pyarrow>=14",
     "pyyaml>=6",
+    "numpy>=1.26",
+    "scipy>=1.11",
+    "torch>=2.2",
+    "torch_geometric>=2.5",
+    "tabulate>=0.9",          # pandas.DataFrame.to_markdown in the report writers
 ]
 
 [project.optional-dependencies]

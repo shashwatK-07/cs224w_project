@@ -52,7 +52,8 @@ def process_game(game_id: str) -> dict:
     rotation = load_rotation(raw, game_id)
     box = load_box(raw, game_id)
     try:
-        res = build_game(game_id, actions, rotation, box, player_index(raw), int(season[:4]), _ROSTERS.get(season, {}))
+        res = build_game(game_id, actions, rotation, box, player_index(raw), int(season[:4]), _ROSTERS.get(season, {}),
+                         deadball_reb_keeps_trip=cfg["stints"].get("deadball_rebound_keeps_trip", True))
     except Exception as e:  # noqa: BLE001
         return {"game_id": game_id, "season": season, "crash": f"{type(e).__name__}: {e}"}
     neutral = game_id in set(cfg["neutral_site_games"])

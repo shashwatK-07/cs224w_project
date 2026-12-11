@@ -31,7 +31,7 @@ extra_game_ids:
 # home_s = 0 for these; A_s is still the team listed as home.
 # Each ID verified against LeagueGameLog by date and teams on 2026-11-11.
 # 2021-22 had no neutral-site regular-season games and no Cup.
-neutral_site_game_ids:
+neutral_site_game_ids: &neutral
   # 2022-23
   - "0022200439"   # Mexico City, MIA @ SAS, 2022-12-17
   - "0022200678"   # Paris, CHI @ DET, 2023-01-19
@@ -60,6 +60,31 @@ stints:
   min_possessions: 0.5          # drop n_s == 0 (n_s is an average, so 0.5 is the smallest kept)
   split_at_period_break: false  # same 10 players across a break stay one stint
   possessions_definition: average  # n_s = (n_A + n_B) / 2
+  drop_zero_possession: true    # splits.py: stints_model.parquet keeps n_s > 0 only
+  # The team "rebound" logged after a missed non-final free throw is a dead ball inside the trip; true makes a
+  # substitution after it wait for the last free throw (the correct rule; about 1.7 trips per game differ).
+  # false (current default) closes the trip at that rebound: it reproduces the committed data/processed tables
+  # and every report except reports/ftfix/. Recommended: true for any rerun (reports/model_summary.md, Update).
+  deadball_rebound_keeps_trip: false
+  garbage_time:                 # build.py; same rule as garbage_time below
+    period: 4
+    clock_seconds_remaining: 300
+    margin: 20
+
+# ---- Keys read by the rebuilt pipeline (synergy.io.load_config: build, splits, features,
+# validate, rapm, hypergraph, train, evaluate, ...). The keys above are kept for the older
+# build_stints / fetch modules.
+raw_dir: data/raw               # resolved relative to this file
+processed_dir: data/processed
+cup_finals:                     # game_id -> season (ids outside the 002 regular-season pattern)
+  "0062300001": "2023-24"
+  "0062400001": "2024-25"
+  "0062500001": "2025-26"
+neutral_site_games: *neutral
+possessions:                    # validate.py possession check (reports/data_fixes.md, item 1)
+  ft_coef: 0.44
+  offset: 0.4                   # mean of counted - estimate; +0.8 is period-end possessions
+  tolerance: 3.0
 
 possession_check:
   tolerance: 3   # flag a team-game if |counted - (FGA - OREB + TOV + 0.44*FTA)| > 3
@@ -76,6 +101,7 @@ splits:
 
 features:
   low_minutes_cutoff: 250   # under this many prior-season minutes -> no_prior_stats = 1
+  min_prior_minutes: 250    # same rule, key read by features.py
   per100: [PTS, FGA, FG3A, FTA, AST, TOV, OREB, DREB, STL, BLK, PF]
   efficiency: [TS_PCT, EFG_PCT, FG3_PCT, FT_PCT]
   role: [USG_PCT, AST_PCT, FG3A_RATE, FTA_RATE]

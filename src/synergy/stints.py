@@ -87,8 +87,10 @@ class GameResult:
 
 class StintBuilder:
     def __init__(self, game_id: str, actions: list[dict], rotation: dict, box: dict | None,
-                 player_index: list[dict] | None = None, season_year: int = 0, season_roster: dict | None = None):
+                 player_index: list[dict] | None = None, season_year: int = 0, season_roster: dict | None = None,
+                 deadball_reb_keeps_trip: bool = True):
         self.game_id = game_id
+        self.deadball_reb_keeps_trip = deadball_reb_keeps_trip
         self.actions = actions
         self.home, self.away = rotation["home"], rotation["away"]
         self.teams = (self.home, self.away)
@@ -270,8 +272,13 @@ class StintBuilder:
                 continue
             if team is None or typ in ("", "Timeout", "Instant Replay", "Ejection", "Foul", "Jump Ball", "Violation"):
                 continue
-            if self.trip_open and typ != "Free Throw":
-                # A shot, rebound or turnover means the trip is over even if its last free throw is missing.
+            # The team "rebound" logged after a missed non-final free throw is a dead ball inside the
+            # trip (no live miss is pending while a trip is open), so it must not close the trip.
+            # config.yaml stints.deadball_rebound_keeps_trip: false reproduces the earlier behaviour.
+            deadball_reb = (self.deadball_reb_keeps_trip and typ == "Rebound" and a["teamId"] == 0
+                            and self.pending_miss is None)
+            if self.trip_open and typ != "Free Throw" and not deadball_reb:
+                # A shot, live rebound or turnover means the trip is over even if its last free throw is missing.
                 self.trip_open = False
                 self.flush_deferred(period, t, clock)
             self.cur.n_events += 1
@@ -387,5 +394,6 @@ class StintBuilder:
 
 def build_game(game_id: str, actions: list[dict], rotation: dict, box: dict | None,
                player_index: list[dict] | None = None, season_year: int = 0,
-               season_roster: dict | None = None) -> GameResult:
-    return StintBuilder(game_id, actions, rotation, box, player_index, season_year, season_roster).run()
+               season_roster: dict | None = None, deadball_reb_keeps_trip: bool = True) -> GameResult:
+    return StintBuilder(game_id, actions, rotation, box, player_index, season_year, season_roster,
+                        deadball_reb_keeps_trip).run()

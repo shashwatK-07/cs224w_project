@@ -72,7 +72,7 @@ OREB: box-score OREB counts player rebounds only; play-by-play player OREB diffe
 | 2021-22  |       437 |         0.9756 | 0.9645 | 0.9839 | 2.47%          |                 0.9967 |
 | 2022-23  |       423 |         0.9765 | 0.9652 | 0.9838 | 2.42%          |                 0.997  |
 | 2023-24  |       426 |         0.9767 | 0.9659 | 0.9865 | 2.36%          |                 0.9972 |
-| 2024-25  |       448 |         0.9761 | 0.9649 | 0.9852 | 2.42%          |                 0.9971 |
+| 2024-25  |       448 |         0.9761 | 0.9649 | 0.9852 | 2.42%          |                 0.9972 |
 | 2025-26  |       452 |         0.9738 | 0.961  | 0.9829 | 2.70%          |                 0.9963 |
 
 `median_ratio` is our possessions on the floor (average of both teams) divided by the league's POSS for players with at least 500 POSS; `minutes_median_ratio` compares our on-floor seconds with MIN x GP.

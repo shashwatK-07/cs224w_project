@@ -1,0 +1,199 @@
+0022100016	NOTE	score after P1: counted 44-27 vs play-by-play 44-28
+0022100016	NOTE	score after P2: counted 66-67 vs play-by-play 66-68
+0022100016	NOTE	score after P3: counted 90-93 vs play-by-play 90-94
+0022100020	NOTE	sub-in 'Kanter' at t=25630 resolved by rotation time only -> 202683
+0022100028	NOTE	score after P5: counted 102-91 vs play-by-play 100-91
+0022100194	NOTE	rotation inconsistent for team 1610612766
+0022100194	NOTE	rotation inconsistent for team 1610612744
+0022100194	NOTE	P1 team 1610612766: play-by-play starters [1630163] absent from rotation starters [202330, 203486, 1626179, 1628970]
+0022100194	NOTE	P2 team 1610612744: play-by-play starters [1630228] absent from rotation starters [2738, 201939, 203490, 1627814]
+0022100194	NOTE	P3 team 1610612766: play-by-play starters [1630163] absent from rotation starters [202330, 203486, 1626179, 1628970]
+0022100194	NOTE	P3 team 1610612744: play-by-play starters [1629673] absent from rotation starters [201939, 203110, 203952, 1626172]
+0022100194	NOTE	P4 team 1610612766: play-by-play starters [1630163] absent from rotation starters [202330, 1626162, 1628998, 1629667]
+0022100194	NOTE	P4 team 1610612744: play-by-play starters [1630228] absent from rotation starters [2738, 201939, 203490, 1627814]
+0022100298	NOTE	score after P4: counted 114-120 vs play-by-play 114-118
+0022100323	NOTE	score after P3: counted 63-87 vs play-by-play 63-84
+0022100329	NOTE	rotation inconsistent for team 1610612761
+0022100329	NOTE	rotation inconsistent for team 1610612749
+0022100329	NOTE	P1 team 1610612761: play-by-play starters [1630173, 1630567] absent from rotation starters [1627783, 1627832, 1629018]
+0022100329	NOTE	P2 team 1610612761: play-by-play starters [1630567, 1630625] absent from rotation starters [1628449, 1629004, 1629018]
+0022100329	NOTE	P3 team 1610612761: play-by-play starters [1630173, 1630567] absent from rotation starters [1627783, 1627832, 1629018]
+0022100329	NOTE	P4 team 1610612761: play-by-play starters [1629139, 1630173, 1630625] absent from rotation starters [1627783, 1629004]
+0022100334	NOTE	rotation inconsistent for team 1610612764
+0022100334	NOTE	rotation inconsistent for team 1610612739
+0022100334	NOTE	P1 team 1610612739: play-by-play starters [1630596] absent from rotation starters [1628374, 1628386, 1629636, 1630171]
+0022100334	NOTE	P2 team 1610612739: play-by-play starters [1630596] absent from rotation starters [201567, 201937, 1628374, 1629636]
+0022100334	NOTE	P3 team 1610612739: play-by-play starters [1630596] absent from rotation starters [1628374, 1628386, 1629636, 1630171]
+0022100334	NOTE	sub-in 'Pangos' at t=27510 resolved via season roster -> 1630698
+0022100334	NOTE	P4 team 1610612739: play-by-play starters [1630596] absent from rotation starters [201937, 1628374, 1628386, 1629636]
+0022100449	NOTE	rotation inconsistent for team 1610612765
+0022100449	NOTE	rotation inconsistent for team 1610612748
+0022100449	NOTE	P1 team 1610612765: play-by-play starters [1630165, 1630180, 1630191, 1630595] absent from rotation starters [1628977]
+0022100449	NOTE	P2 team 1610612765: play-by-play starters [1630165, 1630568] absent from rotation starters [202709, 1626168, 1628402]
+0022100449	NOTE	P2 team 1610612748: play-by-play starters [1629622, 1630209, 1630585] absent from rotation starters [200782, 1629216]
+0022100449	NOTE	P3 team 1610612765: play-by-play starters [1630165, 1630180, 1630191, 1630595] absent from rotation starters [1628977]
+0022100449	NOTE	P4 team 1610612765: play-by-play starters [1630240, 1630595] absent from rotation starters [202709, 1626168, 1628402]
+0022100449	NOTE	P4 team 1610612748: play-by-play starters [1629622, 1630585] absent from rotation starters [200768, 203473, 1629130]
+0022100467	NOTE	score after P1: counted 24-21 vs play-by-play 25-21
+0022100467	NOTE	score after P2: counted 51-49 vs play-by-play 52-49
+0022100467	NOTE	score after P3: counted 81-78 vs play-by-play 82-78
+0022100531	NOTE	rotation inconsistent for team 1610612758
+0022100531	NOTE	rotation inconsistent for team 1610612742
+0022100531	NOTE	P1 team 1610612758: play-by-play starters [1628368, 1628963, 1630169] absent from rotation starters [203084, 1626158]
+0022100531	NOTE	P1 team 1610612742: play-by-play starters [1627827, 1628973] absent from rotation starters [203493, 203939, 204001]
+0022100531	NOTE	P2 team 1610612758: play-by-play starters [1627741, 1629002, 1630169, 1630558] absent from rotation starters [1626158]
+0022100531	NOTE	P2 team 1610612742: play-by-play starters [1628973, 1629033, 1630182] absent from rotation starters [203493, 204001]
+0022100531	NOTE	P3 team 1610612758: play-by-play starters [1628368, 1628963, 1630169] absent from rotation starters [203084, 1626158]
+0022100531	NOTE	P3 team 1610612742: play-by-play starters [1627827, 1628973] absent from rotation starters [203493, 203939, 204001]
+0022100531	NOTE	P4 team 1610612758: play-by-play starters [1627741, 1627745, 1629002, 1630169, 1630558] absent from rotation starters []
+0022100531	NOTE	P4 team 1610612742: play-by-play starters [1628425, 1628973, 1630182] absent from rotation starters [203493, 203939]
+0022100533	NOTE	P4 team 1610612737: play-by-play starters [1629027] absent from rotation starters [101150, 1628411, 1628419, 1630219, 1630602]
+0022101022	NOTE	rotation inconsistent for team 1610612755
+0022101022	NOTE	rotation inconsistent for team 1610612743
+0022101022	NOTE	P1 team 1610612755: play-by-play starters [1629680, 1630178] absent from rotation starters [201935, 202699, 203954]
+0022101022	NOTE	P1 team 1610612743: play-by-play starters [203999, 1628420] absent from rotation starters [201145, 203115, 203932]
+0022101022	NOTE	P2 team 1610612755: play-by-play starters [1627777, 1630178] absent from rotation starters [201980, 202699, 203954]
+0022101022	NOTE	P2 team 1610612743: play-by-play starters [1627854, 1630538] absent from rotation starters [202326, 203085, 203210]
+0022101022	NOTE	P3 team 1610612755: play-by-play starters [1629680, 1630178] absent from rotation starters [201935, 202699, 203954]
+0022101022	NOTE	P3 team 1610612743: play-by-play starters [203999, 1628420] absent from rotation starters [201145, 203115, 203932]
+0022101022	NOTE	P4 team 1610612755: play-by-play starters [1627777, 1629003, 1630178] absent from rotation starters [201980, 203954]
+0022101022	NOTE	P4 team 1610612743: play-by-play starters [1627854, 1630538] absent from rotation starters [202326, 203085, 203210]
+0022200106	NOTE	rotation inconsistent for team 1610612756
+0022200106	NOTE	rotation inconsistent for team 1610612750
+0022200107	NOTE	score after P3: counted 83-76 vs play-by-play 80-71
+0022200234	NOTE	ignored substitution 'Nunn' at t=10120: player already on the floor
+0022200466	NOTE	score after P1: counted 35-20 vs play-by-play 37-20
+0022200466	NOTE	score after P2: counted 60-42 vs play-by-play 62-42
+0022200466	NOTE	score after P3: counted 93-77 vs play-by-play 95-77
+0022200874	NOTE	P4 team 1610612754: play-by-play starters [1627741] absent from rotation starters [204456, 1630174, 1630188, 1630537, 1631097]
+0022200984	NOTE	rotation inconsistent for team 1610612763
+0022201040	NOTE	rotation inconsistent for team 1610612759
+0022201040	NOTE	rotation inconsistent for team 1610612742
+0022201040	NOTE	P5 team 1610612759: starter 1630200 filled from rotation
+0022300324	NOTE	rotation inconsistent for team 1610612758
+0022300324	NOTE	rotation inconsistent for team 1610612760
+0022300324	NOTE	sub-in 'Edwards' at t=7127 resolved via season roster -> 1630556
+0022300324	NOTE	P2 team 1610612760: play-by-play starters [1630598] absent from rotation starters [1629026, 1630581, 1631096, 1631114, 1631119, 1631172, 1641717]
+0022300353	NOTE	score after P2: counted 66-54 vs play-by-play 65-54
+0022300380	NOTE	rotation inconsistent for team 1610612750
+0022300380	NOTE	rotation inconsistent for team 1610612747
+0022300452	NOTE	rotation inconsistent for team 1610612761
+0022300452	NOTE	rotation inconsistent for team 1610612739
+0022300452	NOTE	P1 team 1610612761: play-by-play starters [1627751, 1627783, 1629628, 1630193] absent from rotation starters [1630567]
+0022300452	NOTE	P1 team 1610612739: play-by-play starters [1628378, 1628386, 1629622, 1629731, 1630171] absent from rotation starters []
+0022300452	NOTE	P2 team 1610612761: play-by-play starters [203471, 1628449, 1629018, 1629628] absent from rotation starters [1630567]
+0022300452	NOTE	P2 team 1610612739: play-by-play starters [1627747, 1627777, 1630241] absent from rotation starters [202684, 1641854]
+0022300452	NOTE	P3 team 1610612761: play-by-play starters [1627751, 1627783, 1629628, 1630193] absent from rotation starters [1630567]
+0022300452	NOTE	P3 team 1610612739: play-by-play starters [1628378, 1628386, 1629622, 1629731, 1630171] absent from rotation starters []
+0022300452	NOTE	P4 team 1610612761: play-by-play starters [1628449, 1629018, 1629628, 1630193] absent from rotation starters [1630567]
+0022300452	NOTE	P4 team 1610612739: play-by-play starters [1627777, 1628378, 1629622, 1630241] absent from rotation starters [202684]
+0022300501	NOTE	rotation inconsistent for team 1610612742
+0022300501	NOTE	rotation inconsistent for team 1610612750
+0022300501	NOTE	P1 team 1610612742: play-by-play starters [203939, 1627884, 1629029, 1630182] absent from rotation starters [202681]
+0022300501	NOTE	P1 team 1610612750: play-by-play starters [1626157, 1630162, 1630183] absent from rotation starters [201144, 203497]
+0022300501	NOTE	P2 team 1610612742: play-by-play starters [203939, 1627884] absent from rotation starters [202681, 203501, 1630702]
+0022300501	NOTE	P2 team 1610612750: play-by-play starters [1626157, 1629162, 1629638] absent from rotation starters [203497, 1630183]
+0022300501	NOTE	P3 team 1610612742: play-by-play starters [203939, 1627884, 1629029, 1630182] absent from rotation starters [202681]
+0022300501	NOTE	P3 team 1610612750: play-by-play starters [1626157, 1630162] absent from rotation starters [201144, 203497, 1630183]
+0022300501	NOTE	P4 team 1610612742: play-by-play starters [203939, 1630182] absent from rotation starters [202681, 203501, 203552]
+0022300501	NOTE	P4 team 1610612750: play-by-play starters [1626157, 1629162] absent from rotation starters [201144, 203497, 1630183]
+0022300503	NOTE	rotation inconsistent for team 1610612756
+0022300503	NOTE	rotation inconsistent for team 1610612763
+0022300503	NOTE	P1 team 1610612763: play-by-play starters [1628991, 1630214, 1630217] absent from rotation starters [203935, 1628379]
+0022300503	NOTE	P2 team 1610612756: play-by-play starters [1629002, 1629006, 1629234] absent from rotation starters [201142, 203078]
+0022300503	NOTE	P2 team 1610612763: play-by-play starters [1628991, 1630533, 1630583, 1631246] absent from rotation starters [203935]
+0022300503	NOTE	P3 team 1610612763: play-by-play starters [1628991, 1630217, 1631246] absent from rotation starters [203935, 1628379]
+0022300503	NOTE	P4 team 1610612756: play-by-play starters [1628966, 1629002, 1630240] absent from rotation starters [201142, 1628960]
+0022300503	NOTE	P4 team 1610612763: play-by-play starters [1628991, 1630533, 1631246] absent from rotation starters [202687, 203935]
+0022300820	NOTE	rotation inconsistent for team 1610612764
+0022300820	NOTE	rotation inconsistent for team 1610612739
+0022300820	NOTE	P1 team 1610612764: play-by-play starters [1628398, 1628963, 1629013, 1641731] absent from rotation starters [1626145]
+0022300820	NOTE	P1 team 1610612739: play-by-play starters [1628378, 1628386, 1629622, 1629636, 1630596] absent from rotation starters []
+0022300820	NOTE	P2 team 1610612764: play-by-play starters [1628963, 1629013, 1629673, 1631098, 1631116] absent from rotation starters []
+0022300820	NOTE	P2 team 1610612739: play-by-play starters [1627747, 1627777, 1629636, 1630171, 1630596] absent from rotation starters []
+0022300820	NOTE	P3 team 1610612764: play-by-play starters [1628398, 1628963, 1629013, 1631098] absent from rotation starters [1626145]
+0022300820	NOTE	P3 team 1610612739: play-by-play starters [1628378, 1628386, 1629622, 1629636, 1630596] absent from rotation starters []
+0022300820	NOTE	P4 team 1610612764: play-by-play starters [1628963, 1629013, 1629673, 1630215, 1631116] absent from rotation starters []
+0022300820	NOTE	P4 team 1610612739: play-by-play starters [1627747, 1627777, 1628378, 1630171, 1630596] absent from rotation starters []
+0022301202	NOTE	score after P4: counted 122-112 vs play-by-play 119-112
+0022400236	NOTE	rotation inconsistent for team 1610612739
+0022400236	NOTE	rotation inconsistent for team 1610612766
+0022400236	NOTE	P1 team 1610612739: play-by-play starters [1630171, 1630596] absent from rotation starters [1628386, 1629636, 1629660]
+0022400236	NOTE	P1 team 1610612766: play-by-play starters [1630182, 1641706] absent from rotation starters [1628970, 1629684, 1630163]
+0022400236	NOTE	P2 team 1610612739: play-by-play starters [1630596, 1641854] absent from rotation starters [1627777, 1629660, 1629731]
+0022400236	NOTE	P2 team 1610612766: play-by-play starters [1630163] absent from rotation starters [203552, 1628970, 1628998, 1629684]
+0022400236	NOTE	P3 team 1610612739: play-by-play starters [1630596] absent from rotation starters [1627747, 1628386, 1629636, 1629660]
+0022400236	NOTE	P3 team 1610612766: play-by-play starters [1630163, 1630182, 1641706] absent from rotation starters [1628970, 1629684]
+0022400236	NOTE	sub-in 'Tyson' at t=27860 resolved via season roster -> 1642281
+0022400236	NOTE	P4 team 1610612739: play-by-play starters [1630596, 1641854] absent from rotation starters [1627747, 1627777, 1629660]
+0022400236	NOTE	sub-in 'Smith Jr.' at t=27860 resolved via season roster -> 1641733
+0022400236	NOTE	P4 team 1610612766: play-by-play starters [1630182, 1641706] absent from rotation starters [203995, 1628970, 1629684]
+0022500232	NOTE	score after P3: counted 86-87 vs play-by-play 60-55
+0022500232	NOTE	score after P4: counted 112-123 vs play-by-play 60-55
+0022500314	NOTE	rotation inconsistent for team 1610612753
+0022500314	NOTE	rotation inconsistent for team 1610612741
+0022500314	NOTE	P1 team 1610612753: play-by-play starters [1630217, 1630532, 1630591, 1641783] absent from rotation starters [1628976]
+0022500314	NOTE	P1 team 1610612741: play-by-play starters [1630245, 1630581, 1641824] absent from rotation starters [202696, 1628989]
+0022500314	NOTE	P2 team 1610612753: play-by-play starters [1630217, 1641710] absent from rotation starters [1626145, 1628371, 1628976]
+0022500314	NOTE	P2 team 1610612741: play-by-play starters [1630245, 1641763, 1641801, 1642950] absent from rotation starters [1628975]
+0022500314	NOTE	P3 team 1610612753: play-by-play starters [1630217, 1630532, 1630591, 1641783] absent from rotation starters [1628976]
+0022500314	NOTE	P3 team 1610612741: play-by-play starters [1630245, 1630581, 1641763, 1641824] absent from rotation starters [202696]
+0022500314	NOTE	P4 team 1610612753: play-by-play starters [1630217, 1641710, 1642869] absent from rotation starters [1626145, 1629048]
+0022500314	NOTE	P4 team 1610612741: play-by-play starters [1630245, 1630581, 1641763, 1641824] absent from rotation starters [202696]
+0022500498	NOTE	rotation inconsistent for team 1610612764
+0022500498	NOTE	rotation inconsistent for team 1610612750
+0022500498	NOTE	P1 team 1610612764: play-by-play starters [1641731, 1642259, 1642848] absent from rotation starters [203114, 203468]
+0022500498	NOTE	P1 team 1610612750: play-by-play starters [1630183] absent from rotation starters [203497, 203944, 1628978, 1630162]
+0022500498	NOTE	P2 team 1610612764: play-by-play starters [1630551, 1630557, 1642267, 1642358] absent from rotation starters [1628963]
+0022500498	NOTE	P2 team 1610612750: play-by-play starters [1630538, 1641740] absent from rotation starters [201144, 203944, 1629675]
+0022500498	NOTE	P3 team 1610612764: play-by-play starters [1641731, 1642259, 1642848] absent from rotation starters [203114, 203468]
+0022500498	NOTE	P3 team 1610612750: play-by-play starters [1630162, 1630183] absent from rotation starters [203497, 203944, 1628978]
+0022500498	NOTE	P4 team 1610612764: play-by-play starters [1630557, 1641774, 1642267, 1642860] absent from rotation starters [1628963]
+0022500498	NOTE	P4 team 1610612750: play-by-play starters [1630538, 1641740] absent from rotation starters [203944, 1628978, 1629675]
+0022500576	NOTE	rotation inconsistent for team 1610612758
+0022500576	NOTE	rotation inconsistent for team 1610612752
+0022500576	NOTE	P1 team 1610612758: play-by-play starters [1630173, 1642875] absent from rotation starters [201566, 201942, 203897]
+0022500576	NOTE	P1 team 1610612752: play-by-play starters [1628404, 1628969, 1628973] absent from rotation starters [1626157, 1628384]
+0022500576	NOTE	P2 team 1610612758: play-by-play starters [1631165, 1642363, 1642928] absent from rotation starters [201942, 1628370]
+0022500576	NOTE	P2 team 1610612752: play-by-play starters [1628404, 1628969, 1642278] absent from rotation starters [203903, 1626157]
+0022500576	NOTE	P3 team 1610612758: play-by-play starters [1630173, 1642875] absent from rotation starters [201566, 201942, 203897]
+0022500576	NOTE	P3 team 1610612752: play-by-play starters [1628404, 1628969, 1642278] absent from rotation starters [1626157, 1628384]
+0022500576	NOTE	P4 team 1610612758: play-by-play starters [1642363, 1642928] absent from rotation starters [201566, 201942, 1628370]
+0022500576	NOTE	sub-in 'Dadiet' at t=27260 resolved via season roster -> 1642359
+0022500576	NOTE	P4 team 1610612752: play-by-play starters [1628404, 1628969, 1642278] absent from rotation starters [203903, 1626157]
+0022500581	NOTE	rotation inconsistent for team 1610612745
+0022500581	NOTE	rotation inconsistent for team 1610612760
+0022500581	NOTE	P1 team 1610612745: play-by-play starters [1629006, 1630578, 1631095, 1641708] absent from rotation starters [201142]
+0022500581	NOTE	P1 team 1610612760: play-by-play starters [1628983, 1629652, 1630598, 1631096, 1631114] absent from rotation starters []
+0022500581	NOTE	P2 team 1610612745: play-by-play starters [1630578, 1631095, 1641708, 1642263] absent from rotation starters [203500]
+0022500581	NOTE	P2 team 1610612760: play-by-play starters [1629026, 1631096, 1631114, 1641717, 1642349] absent from rotation starters []
+0022500581	NOTE	P3 team 1610612745: play-by-play starters [1629006, 1630578, 1631095, 1641708] absent from rotation starters [201142]
+0022500581	NOTE	P3 team 1610612760: play-by-play starters [1628983, 1629652, 1630598, 1631096, 1631114] absent from rotation starters []
+0022500581	NOTE	P4 team 1610612745: play-by-play starters [1630578, 1631095, 1641708, 1642263] absent from rotation starters [201142]
+0022500581	NOTE	P4 team 1610612760: play-by-play starters [1629026, 1631096, 1631114, 1641717, 1642349] absent from rotation starters []
+0022500595	NOTE	rotation inconsistent for team 1610612765
+0022500595	NOTE	rotation inconsistent for team 1610612754
+0022500595	NOTE	P1 team 1610612765: play-by-play starters [1629130, 1630595, 1631105, 1641709] absent from rotation starters [202699]
+0022500595	NOTE	P1 team 1610612754: play-by-play starters [1630643, 1631245, 1641716, 1641767, 1642277] absent from rotation starters []
+0022500595	NOTE	P2 team 1610612765: play-by-play starters [1629750, 1630191, 1630595, 1631093] absent from rotation starters [1627747]
+0022500595	NOTE	P2 team 1610612754: play-by-play starters [1628396, 1630679, 1630695, 1631245, 1641716] absent from rotation starters []
+0022500595	NOTE	P3 team 1610612765: play-by-play starters [1629130, 1630595, 1631105, 1641709] absent from rotation starters [202699]
+0022500595	NOTE	P3 team 1610612754: play-by-play starters [1630643, 1631245, 1641716, 1641767, 1642277] absent from rotation starters []
+0022500595	NOTE	P4 team 1610612765: play-by-play starters [1629750, 1630191, 1631204, 1641842, 1642450] absent from rotation starters []
+0022500595	NOTE	P4 team 1610612754: play-by-play starters [1630643, 1630695, 1631245, 1641767, 1642277] absent from rotation starters []
+0022500620	NOTE	rotation inconsistent for team 1610612766
+0022500620	NOTE	rotation inconsistent for team 1610612739
+0022500620	NOTE	P1 team 1610612766: play-by-play starters [1642851, 1642883] absent from rotation starters [1628970, 1631217, 1641706]
+0022500620	NOTE	P1 team 1610612739: play-by-play starters [1642281] absent from rotation starters [1628378, 1628386, 1629731, 1630596]
+0022500620	NOTE	P3 team 1610612766: play-by-play starters [1642851, 1642883] absent from rotation starters [1628970, 1631217, 1641706]
+0022500620	NOTE	P3 team 1610612739: play-by-play starters [1642281] absent from rotation starters [1628378, 1628386, 1629731, 1630596]
+0022500620	NOTE	P4 team 1610612766: play-by-play starters [1642851] absent from rotation starters [1629012, 1629684, 1630182, 1631217]
+0022500620	NOTE	P4 team 1610612739: play-by-play starters [1642281, 1642878] absent from rotation starters [1626204, 1628378, 1630596]
+0022500695	NOTE	P3 team 1610612743: play-by-play starters [202685, 203501] absent from rotation starters [203999, 1627750, 1629618, 1631212, 1642461]
+0022500695	NOTE	P3 team 1610612746: play-by-play starters [201572, 201587, 1642920] absent from rotation starters [201935, 202695, 1627739, 1627826, 1628381]
+0022500753	NOTE	rotation inconsistent for team 1610612747
+0022500753	NOTE	rotation inconsistent for team 1610612744
+0022500753	NOTE	P2 team 1610612744: play-by-play starters [1642366] absent from rotation starters [1627780, 1629001, 1630311, 1630541, 1630611, 1641764, 1642954]
+0022501105	NOTE	rotation inconsistent for team 1610612764
+0022501105	NOTE	rotation inconsistent for team 1610612755
+0022501105	NOTE	P4 team 1610612764: play-by-play starters [1630264] absent from rotation starters [1630536, 1630551, 1630702, 1642267, 1642364, 1642860]
