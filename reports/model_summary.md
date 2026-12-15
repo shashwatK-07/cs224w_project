@@ -28,8 +28,8 @@ the third decimal.
 * The short-stint caveat (fact 1 below) is weaker than the single-seed run suggested. Tuned AllSet is
   significantly better than RAPM on non-garbage stints of more than two possessions in all three seeds
   (-5.9 / -3.6 / -4.5), and on 2 < n_s <= 5 (-6.9 [-10.6, -2.9]). The other three are not, and most of every
-  model's gain is still in n_s <= 2. Whether AllSet's gain survives a context head was not run for this
-  configuration (see "Still open").
+  model's gain is still in n_s <= 2. Whether AllSet's gain survives a context head is tested below
+  ("Tuned AllSet against the context-only model").
 * At the lineup level on the *realised* margin, ED-HNN and DeepSets now clear zero over the held-out season,
   where the single seed "pointed the same way but did not clear zero". The effect is about 2% of lineup RMSE
   (12.21 vs 12.45).
@@ -66,16 +66,38 @@ Quick configurations, three seeds, corrected tables (`ftfix/model_results_seeds*
 * The context-only model is significantly *worse* than RAPM at the lineup level (13.34 vs 12.52 RMSE over
   2025-26 lineups); it improves stint-level error by predicting situation, not lineups.
 
-**Revised reading.** The original conclusion stands for three of the four encoders: their edge over RAPM is
-situational. AllSet is the exception. Its gain over RAPM reaches the longer stints in every seed, with or
-without the fix, and it is the only encoder that still adds something on top of the context head. That is
-the most promising lead for a lineup-chemistry claim. It is still small (about 5 squared points per 100, well
-under 0.1 of RMSE), and it rests on one encoder.
+**Tuned AllSet against the context-only model** (d1 w32, three seeds, corrected tables;
+`ftfix/model_results_seeds_allset_w32*.md`, `scripts/run_allset_ctx_ftfix.sh`):
 
-**Still open.** (1) Tuned AllSet (d1 w32) with a context head, at three seeds, on the corrected tables: the
-direct test of the lead above. (2) Rerunning the remaining reports with the fix on (`run_checks.sh`,
-`run_targets.sh`, `run_seeds.sh`, `run_multiorder.sh`, synthetic). (3) The expected-points lineup result at three
-seeds (`scripts/run_seeds.sh`, part B), which was not run.
+| seed ensemble | test 1 (games) | test 2 (2025-26) | test 3 (unseen) | no garbage, n_s > 2 |
+|---|---|---|---|---|
+| AllSet vs RAPM | -4.32 [-9.21, +0.40] | -9.57 [-13.11, -6.05] * | -8.68 [-12.07, -5.08] * | -5.28 [-8.57, -1.81] * |
+| AllSet + context vs context only | -9.40 [-19.54, +0.78] | -18.49 [-26.16, -9.82] * | -17.20 [-24.21, -9.26] * | -11.94 [-18.64, -5.06] * |
+
+| AllSet + context vs context only, by stint length | n_s <= 2 | 2 < n_s <= 5 | n_s > 5 |
+|---|---|---|---|
+| seed ensemble | -36.56 [-54.38, -17.92] * | -13.95 [-24.26, -3.52] * | -9.58 [-19.31, -0.36] * |
+
+* Unlike every other encoder, tuned AllSet keeps a significant gain over the context-only model once
+  situation is modelled, on the held-out season, on unseen lineups and on the longer non-garbage stints, and
+  the gain is present in every stint-length bin including n_s > 5. Per seed it is significant in 3/3 seeds on
+  test 2 and test 3 and in 2/3 on the longer stints (-8.7 / -15.1 / -7.0).
+* Test 1 (held-out games of the training seasons) does not clear zero, for this or any other comparison
+  against the context model; test 1 is the smallest set (492 games).
+* At the lineup level, AllSet + context beats context only (12.92 vs 13.34 RMSE over 2025-26 lineups) but
+  neither beats plain RAPM (12.52): the context head trades lineup-level accuracy for stint-level accuracy.
+
+**Revised reading.** The original conclusion stands for three of the four encoders: their edge over RAPM is
+situational. Tuned AllSet is the exception. Its gain over RAPM reaches the longer stints in every seed, with or
+without the fix, and with the fix it survives the context head across stint lengths. That is the project's
+best evidence for a lineup effect beyond situation and additive player value. It is small (about 12 squared
+points per 100 against context only, under 0.1 of RMSE), it rests on one encoder, and AllSet was singled out
+after seeing the earlier test results, so this check is supporting evidence, not a pre-registered test. A
+fresh season of data or a held-out encoder configuration would make it confirmatory.
+
+**Still open.** (1) Rerunning the remaining reports with the fix on (`run_checks.sh`, `run_targets.sh`,
+`run_seeds.sh`, `run_multiorder.sh`, synthetic). (2) The expected-points lineup result at three seeds
+(`scripts/run_seeds.sh`, part B), which was not run.
 
 ## What was built
 
